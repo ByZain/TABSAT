@@ -75,7 +75,7 @@
             this.extractLeaveCheckBox.Name = "extractLeaveCheckBox";
             this.extractLeaveCheckBox.Size = new System.Drawing.Size(130, 30);
             this.extractLeaveCheckBox.TabIndex = 2;
-            this.extractLeaveCheckBox.Text = "Leave Extracted Files";
+            this.extractLeaveCheckBox.Text = "保留解包文件";
             this.extractLeaveCheckBox.UseVisualStyleBackColor = true;
             // 
             // extractRepackSaveButton
@@ -86,7 +86,7 @@
             this.extractRepackSaveButton.Name = "extractRepackSaveButton";
             this.extractRepackSaveButton.Size = new System.Drawing.Size(110, 30);
             this.extractRepackSaveButton.TabIndex = 1;
-            this.extractRepackSaveButton.Text = "Manual Modify";
+            this.extractRepackSaveButton.Text = "手动修改";
             this.extractRepackSaveButton.UseVisualStyleBackColor = true;
             this.extractRepackSaveButton.Click += new System.EventHandler(this.extractRepackSaveButton_Click);
             // 
@@ -103,7 +103,7 @@
             this.saveFileGroupBox.Size = new System.Drawing.Size(447, 51);
             this.saveFileGroupBox.TabIndex = 0;
             this.saveFileGroupBox.TabStop = false;
-            this.saveFileGroupBox.Text = "Save File";
+            this.saveFileGroupBox.Text = "存档文件";
             // 
             // saveFileTextBox
             // 
@@ -125,7 +125,7 @@
             this.saveFileChooseButton.Name = "saveFileChooseButton";
             this.saveFileChooseButton.Size = new System.Drawing.Size(120, 30);
             this.saveFileChooseButton.TabIndex = 0;
-            this.saveFileChooseButton.Text = "Choose a Save File...";
+            this.saveFileChooseButton.Text = "选择存档文件...";
             this.saveFileChooseButton.UseVisualStyleBackColor = true;
             this.saveFileChooseButton.Click += new System.EventHandler(this.saveFileChooseButton_Click);
             // 
@@ -139,7 +139,7 @@
             this.backupCheckBox.Name = "backupCheckBox";
             this.backupCheckBox.Size = new System.Drawing.Size(101, 17);
             this.backupCheckBox.TabIndex = 1;
-            this.backupCheckBox.Text = "Backup Original";
+            this.backupCheckBox.Text = "备份原文件";
             this.backupCheckBox.UseVisualStyleBackColor = true;
             // 
             // quickSkipSaveButton
@@ -150,7 +150,7 @@
             this.quickSkipSaveButton.Name = "quickSkipSaveButton";
             this.quickSkipSaveButton.Size = new System.Drawing.Size(110, 30);
             this.quickSkipSaveButton.TabIndex = 0;
-            this.quickSkipSaveButton.Text = "Quick Modify";
+            this.quickSkipSaveButton.Text = "快速修改";
             this.quickSkipSaveButton.UseVisualStyleBackColor = true;
             this.quickSkipSaveButton.Click += new System.EventHandler(this.quickSkipSaveButton_Click);
             // 
@@ -160,7 +160,7 @@
             this.reflectorStopExtractCheckBox.Name = "reflectorStopExtractCheckBox";
             this.reflectorStopExtractCheckBox.Size = new System.Drawing.Size(125, 30);
             this.reflectorStopExtractCheckBox.TabIndex = 1;
-            this.reflectorStopExtractCheckBox.Text = "Stop After Extracting";
+            this.reflectorStopExtractCheckBox.Text = "解包后停止";
             this.reflectorStopExtractCheckBox.UseVisualStyleBackColor = true;
             // 
             // reflectorStopRepackCheckBox
@@ -171,7 +171,7 @@
             this.reflectorStopRepackCheckBox.Name = "reflectorStopRepackCheckBox";
             this.reflectorStopRepackCheckBox.Size = new System.Drawing.Size(128, 30);
             this.reflectorStopRepackCheckBox.TabIndex = 0;
-            this.reflectorStopRepackCheckBox.Text = "Stop After Repacking";
+            this.reflectorStopRepackCheckBox.Text = "重新打包后停止";
             this.reflectorStopRepackCheckBox.UseVisualStyleBackColor = true;
             this.reflectorStopRepackCheckBox.CheckedChanged += new System.EventHandler(this.reflectorStopRepackCheckBox_CheckedChanged);
             // 
@@ -183,7 +183,7 @@
             this.reflectorStopButton.Name = "reflectorStopButton";
             this.reflectorStopButton.Size = new System.Drawing.Size(110, 30);
             this.reflectorStopButton.TabIndex = 2;
-            this.reflectorStopButton.Text = "Stop Reflector";
+            this.reflectorStopButton.Text = "停止 Reflector";
             this.reflectorStopButton.UseVisualStyleBackColor = true;
             this.reflectorStopButton.Click += new System.EventHandler(this.reflectorStopButton_Click);
             // 
@@ -199,7 +199,7 @@
             this.reflectorOutputGroupBox.Size = new System.Drawing.Size(186, 107);
             this.reflectorOutputGroupBox.TabIndex = 2;
             this.reflectorOutputGroupBox.TabStop = false;
-            this.reflectorOutputGroupBox.Text = "Reflector Output";
+            this.reflectorOutputGroupBox.Text = "Reflector 输出";
             // 
             // reflectorTextBox
             // 
@@ -212,7 +212,7 @@
             this.reflectorTextBox.ScrollBars = System.Windows.Forms.ScrollBars.Both;
             this.reflectorTextBox.Size = new System.Drawing.Size(180, 88);
             this.reflectorTextBox.TabIndex = 0;
-            this.reflectorTextBox.Text = "Reflector not yet deployed.";
+            this.reflectorTextBox.Text = "Reflector 尚未部署。";
             this.reflectorTextBox.WordWrap = false;
             // 
             // verticalDividerLabel
@@ -235,8 +235,7 @@
             this.modifyHintLabel.Name = "modifyHintLabel";
             this.modifyHintLabel.Size = new System.Drawing.Size(579, 30);
             this.modifyHintLabel.TabIndex = 0;
-            this.modifyHintLabel.Text = "1) Choose which Save File to modify.   2) Choose which Modifications to make.   3" +
-    ") Start the Modifying Process.";
+            this.modifyHintLabel.Text = "1) 选择要修改的存档文件。   2) 选择要进行的修改。   3) 开始修改。";
             this.modifyHintLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // modifyGroupBox
@@ -249,7 +248,7 @@
             this.modifyGroupBox.Size = new System.Drawing.Size(380, 51);
             this.modifyGroupBox.TabIndex = 0;
             this.modifyGroupBox.TabStop = false;
-            this.modifyGroupBox.Text = "Modify Save";
+            this.modifyGroupBox.Text = "修改存档";
             // 
             // reflectorSplitContainer
             // 
@@ -295,7 +294,7 @@
             this.reflectorGroupBox.Size = new System.Drawing.Size(380, 51);
             this.reflectorGroupBox.TabIndex = 1;
             this.reflectorGroupBox.TabStop = false;
-            this.reflectorGroupBox.Text = "Reflector Process";
+            this.reflectorGroupBox.Text = "Reflector 进程";
             // 
             // optionsSplitContainer
             // 
@@ -338,7 +337,7 @@
             this.resetGroupBox.Size = new System.Drawing.Size(123, 51);
             this.resetGroupBox.TabIndex = 1;
             this.resetGroupBox.TabStop = false;
-            this.resetGroupBox.Text = "Reset";
+            this.resetGroupBox.Text = "重置";
             // 
             // resetButton
             // 
@@ -346,7 +345,7 @@
             this.resetButton.Name = "resetButton";
             this.resetButton.Size = new System.Drawing.Size(110, 30);
             this.resetButton.TabIndex = 0;
-            this.resetButton.Text = "Reset Choices";
+            this.resetButton.Text = "重置选项";
             this.resetButton.UseVisualStyleBackColor = true;
             this.resetButton.Click += new System.EventHandler(this.resetButton_Click);
             // 

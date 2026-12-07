@@ -49,7 +49,7 @@
             this.nothingRadioButton.Size = new System.Drawing.Size(90, 17);
             this.nothingRadioButton.TabIndex = 0;
             this.nothingRadioButton.TabStop = true;
-            this.nothingRadioButton.Text = "Do not modify";
+            this.nothingRadioButton.Text = "不修改";
             this.nothingRadioButton.UseVisualStyleBackColor = true;
             // 
             // sectionsRadioButton
@@ -60,7 +60,7 @@
             this.sectionsRadioButton.Size = new System.Drawing.Size(128, 17);
             this.sectionsRadioButton.TabIndex = 1;
             this.sectionsRadioButton.TabStop = true;
-            this.sectionsRadioButton.Text = "Modify within sections";
+            this.sectionsRadioButton.Text = "修改指定分区";
             this.sectionsRadioButton.UseVisualStyleBackColor = true;
             // 
             // radiusRadioButton
@@ -79,8 +79,8 @@
             this.boundaryComboBox.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.boundaryComboBox.FormattingEnabled = true;
             this.boundaryComboBox.Items.AddRange(new object[] {
-            "Within",
-            "Beyond"});
+            "范围内",
+            "范围外"});
             this.boundaryComboBox.Location = new System.Drawing.Point(97, 67);
             this.boundaryComboBox.Name = "boundaryComboBox";
             this.boundaryComboBox.Size = new System.Drawing.Size(59, 21);
@@ -93,7 +93,7 @@
             this.radiusLabel.Name = "radiusLabel";
             this.radiusLabel.Size = new System.Drawing.Size(35, 13);
             this.radiusLabel.TabIndex = 4;
-            this.radiusLabel.Text = "radius";
+            this.radiusLabel.Text = "半径";
             // 
             // radiusNumericUpDown
             // 
@@ -139,7 +139,7 @@
             this.everywhereRadioButton.Size = new System.Drawing.Size(114, 17);
             this.everywhereRadioButton.TabIndex = 7;
             this.everywhereRadioButton.TabStop = true;
-            this.everywhereRadioButton.Text = "Modify everywhere";
+            this.everywhereRadioButton.Text = "修改全图";
             this.everywhereRadioButton.UseVisualStyleBackColor = true;
             // 
             // AreaSelectorControl

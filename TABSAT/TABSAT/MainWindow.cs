@@ -95,7 +95,7 @@ namespace TABSAT
             }
             catch( Exception e )
             {
-                statusWriter( "Unable to initialise Save Modification control." );
+                statusWriter( "无法初始化「修改存档」控件。" );
                 statusWriter( e.Message );
 
                 modifySaveC = null;
@@ -117,7 +117,7 @@ namespace TABSAT
             }
             catch( Exception e )
             {
-                statusWriter( "Unable to initialise Backups control." );
+                statusWriter( "无法初始化「备份存档」控件。" );
                 statusWriter( e.Message );
 
                 autoBackupC = null;
@@ -136,7 +136,7 @@ namespace TABSAT
             }
             catch( Exception e )
             {
-                statusWriter( "Unable to initialise Save Selector control." );
+                statusWriter( "无法初始化「地图查看器」控件。" );
                 statusWriter( e.Message );
 
                 saveSelectorC = null;

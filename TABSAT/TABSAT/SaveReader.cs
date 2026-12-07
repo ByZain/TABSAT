@@ -224,19 +224,19 @@ namespace TABSAT
         static SaveReader()
         {
             themeTypeNames = new Dictionary<ThemeType, string> {
-                { ThemeType.FA, "Deep Forest" },
-                { ThemeType.BR, "Dark Moorland" },
-                { ThemeType.TM, "Peaceful Lowlands" },
-                { ThemeType.AL, "Frozen Highlands" },
-                { ThemeType.DS, "Desert Wasteland" },
-                { ThemeType.VO, "Caustic Lands" },
+                { ThemeType.FA, "深林" },
+                { ThemeType.BR, "黑暗荒原" },
+                { ThemeType.TM, "宁静低地" },
+                { ThemeType.AL, "冰封高地" },
+                { ThemeType.DS, "沙漠荒原" },
+                { ThemeType.VO, "腐蚀之地" },
             };
 
             SwarmDirectionsNames = new Dictionary<SwarmDirections, string> {
-                { SwarmDirections.ONE, "Any 1" },
-                { SwarmDirections.TWO, "Any 2" },
-                { SwarmDirections.ALL_BUT_ONE, "All but 1" },
-                { SwarmDirections.ALL, "All" }
+                { SwarmDirections.ONE, "任选1" },
+                { SwarmDirections.TWO, "任选2" },
+                { SwarmDirections.ALL_BUT_ONE, "任选3" },
+                { SwarmDirections.ALL, "全部" }
             };
 
             swarmTimings = new SortedDictionary<GameFinish, SwarmTimingSet> {

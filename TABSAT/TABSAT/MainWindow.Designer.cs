@@ -78,7 +78,7 @@ namespace TABSAT
             this.cloudGroupBox.Size = new System.Drawing.Size(581, 435);
             this.cloudGroupBox.TabIndex = 0;
             this.cloudGroupBox.TabStop = false;
-            this.cloudGroupBox.Text = "Disable Steam Cloud Synchonization";
+            this.cloudGroupBox.Text = "禁用 Steam 云同步";
             // 
             // generalPictureBox
             // 
@@ -108,8 +108,7 @@ namespace TABSAT
             this.cloudDisableLabel.Name = "cloudDisableLabel";
             this.cloudDisableLabel.Size = new System.Drawing.Size(265, 49);
             this.cloudDisableLabel.TabIndex = 2;
-            this.cloudDisableLabel.Text = "Please ensure Steam Cloud sync for TAB is disabled.\r\nThis cannot be automatically" +
-    " verified at this time.";
+            this.cloudDisableLabel.Text = "请确保已关闭《亿万僵尸》的 Steam 云同步。\r\n目前无法自动检测该设置。";
             this.cloudDisableLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // updatesLabel
@@ -119,7 +118,7 @@ namespace TABSAT
             this.updatesLabel.Name = "updatesLabel";
             this.updatesLabel.Size = new System.Drawing.Size(335, 13);
             this.updatesLabel.TabIndex = 1;
-            this.updatesLabel.Text = "2) On the General tab, uncheck Steam Cloud synchonization for TAB:";
+            this.updatesLabel.Text = "2) 在「常规」选项卡中，取消勾选《亿万僵尸》的 Steam 云同步：";
             // 
             // propertiesLabel
             // 
@@ -128,7 +127,7 @@ namespace TABSAT
             this.propertiesLabel.Name = "propertiesLabel";
             this.propertiesLabel.Size = new System.Drawing.Size(288, 13);
             this.propertiesLabel.TabIndex = 0;
-            this.propertiesLabel.Text = "1) Right-click TAB in your Steam Library, choose Properties:";
+            this.propertiesLabel.Text = "1) 在 Steam 库中右键点击《亿万僵尸》，选择「属性」：";
             // 
             // mainTabControl
             // 
@@ -153,7 +152,7 @@ namespace TABSAT
             this.beforeUsingTabPage.Name = "beforeUsingTabPage";
             this.beforeUsingTabPage.Size = new System.Drawing.Size(587, 776);
             this.beforeUsingTabPage.TabIndex = 0;
-            this.beforeUsingTabPage.Text = " Before using TABSAT ";
+            this.beforeUsingTabPage.Text = " 使用 TABSAT 前 ";
             this.beforeUsingTabPage.UseVisualStyleBackColor = true;
             // 
             // noticesFlowLayoutPanel
@@ -177,7 +176,7 @@ namespace TABSAT
             this.corruptionGroupBox.Size = new System.Drawing.Size(581, 220);
             this.corruptionGroupBox.TabIndex = 1;
             this.corruptionGroupBox.TabStop = false;
-            this.corruptionGroupBox.Text = "Save Modification Popup Notice";
+            this.corruptionGroupBox.Text = "存档修改弹窗提示";
             // 
             // popupLabel
             // 
@@ -187,8 +186,7 @@ namespace TABSAT
             this.popupLabel.Name = "popupLabel";
             this.popupLabel.Size = new System.Drawing.Size(369, 40);
             this.popupLabel.TabIndex = 0;
-            this.popupLabel.Text = "During normal Save modification, a \'Data Files Corrupted\' popup will appear.\r\nPle" +
-    "ase do not interact with it.";
+            this.popupLabel.Text = "正常修改存档时，会出现「数据文件已损坏」的弹窗。\r\n请不要操作该弹窗。";
             this.popupLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // popupPictureBox
@@ -219,9 +217,7 @@ namespace TABSAT
             this.logResizeLabel.Name = "logResizeLabel";
             this.logResizeLabel.Size = new System.Drawing.Size(436, 70);
             this.logResizeLabel.TabIndex = 2;
-            this.logResizeLabel.Text = "In TABSAT, you can drag a thin handle to resize certain areas, such as the Log be" +
-    "low.\r\nThe Save Modification options area can be resized vertically.\r\nThe Reflect" +
-    "or Output can be resized horizontally.";
+            this.logResizeLabel.Text = "在 TABSAT 中，可以拖动细长手柄调整部分区域大小，例如下方日志区。\r\n修改选项区可上下调整高度。\r\nReflector 输出区可左右调整宽度。";
             this.logResizeLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // saveEditorTabPage
@@ -230,7 +226,7 @@ namespace TABSAT
             this.saveEditorTabPage.Name = "saveEditorTabPage";
             this.saveEditorTabPage.Size = new System.Drawing.Size(587, 776);
             this.saveEditorTabPage.TabIndex = 1;
-            this.saveEditorTabPage.Text = " Modify Save Files ";
+            this.saveEditorTabPage.Text = " 修改存档 ";
             this.saveEditorTabPage.UseVisualStyleBackColor = true;
             // 
             // autoBackupTabPage
@@ -239,7 +235,7 @@ namespace TABSAT
             this.autoBackupTabPage.Name = "autoBackupTabPage";
             this.autoBackupTabPage.Size = new System.Drawing.Size(587, 776);
             this.autoBackupTabPage.TabIndex = 2;
-            this.autoBackupTabPage.Text = "Backup Save Files";
+            this.autoBackupTabPage.Text = "备份存档";
             this.autoBackupTabPage.UseVisualStyleBackColor = true;
             // 
             // saveSelectorTabPage
@@ -248,7 +244,7 @@ namespace TABSAT
             this.saveSelectorTabPage.Name = "saveSelectorTabPage";
             this.saveSelectorTabPage.Size = new System.Drawing.Size(587, 776);
             this.saveSelectorTabPage.TabIndex = 3;
-            this.saveSelectorTabPage.Text = "Map Viewer";
+            this.saveSelectorTabPage.Text = "地图查看器";
             this.saveSelectorTabPage.UseVisualStyleBackColor = true;
             // 
             // statusTextBox
@@ -264,8 +260,7 @@ namespace TABSAT
             this.statusTextBox.ScrollBars = System.Windows.Forms.ScrollBars.Both;
             this.statusTextBox.Size = new System.Drawing.Size(595, 34);
             this.statusTextBox.TabIndex = 0;
-            this.statusTextBox.Text = "Latest version available at:\thttps://github.com/DaneelTrevize/TABSAT/releases\r\nTA" +
-    "BSAT Log:";
+            this.statusTextBox.Text = "最新版本请见：\thttps://github.com/DaneelTrevize/TABSAT/releases\r\nTABSAT 日志：";
             // 
             // tabsLogSplitContainer
             // 
@@ -309,7 +304,7 @@ namespace TABSAT
             this.Controls.Add(this.tabsLogSplitContainer);
             this.MinimumSize = new System.Drawing.Size(635, 525);
             this.Name = "MainWindow";
-            this.Text = "TABSAT - They Are Billions Save Automation Tool";
+            this.Text = "TABSAT - 《亿万僵尸》存档自动化工具";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.MainWindow_FormClosing);
             this.cloudGroupBox.ResumeLayout(false);
             this.cloudGroupBox.PerformLayout();

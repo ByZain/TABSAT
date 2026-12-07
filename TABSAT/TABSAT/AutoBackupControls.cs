@@ -169,11 +169,11 @@ namespace TABSAT
 
             if( backupsManager.restoreBackup( backupNode.Parent.Text, backupNode.Text ) )
             {
-                statusWriter( "Successfully restored from:\t\\" + backupNode.FullPath + "\\" );
+                statusWriter( "已成功还原，来自：\t\\" + backupNode.FullPath + "\\" );
             }
             else
             {
-                statusWriter( "Failed to restore from:\t\t\\" + backupNode.FullPath + "\\" );
+                statusWriter( "还原失败，来自：\t\t\\" + backupNode.FullPath + "\\" );
             }
 
             enableControls();
@@ -207,7 +207,7 @@ namespace TABSAT
                 }
                 savesCheckedListBox.ResumeLayout();
 
-                savesGroupBox.Text = "Active Save Files: " + savesCheckedListBox.Items.Count;
+                savesGroupBox.Text = "活动存档：" + savesCheckedListBox.Items.Count;
                 savesCheckedListBox.Enabled = true;
             }
         }
@@ -227,7 +227,7 @@ namespace TABSAT
                 backupsTreeView.Nodes.AddRange( e.Backups );
                 backupsTreeView.EndUpdate();
 
-                backupsGroupBox.Text = "Backup Save Files: " + e.Count;
+                backupsGroupBox.Text = "备份存档：" + e.Count;
                 backupsTreeView.Enabled = true;
             }
         }
@@ -276,7 +276,7 @@ namespace TABSAT
         {
             if( e.Error != null )
             {
-                statusWriter( "Error calculating Backups checksums: " + Environment.NewLine + e.Error.Message );
+                statusWriter( "计算备份校验和时出错：" + Environment.NewLine + e.Error.Message );
             }
             progressBar.Value = 0;
 
@@ -301,7 +301,7 @@ namespace TABSAT
         {
             if( e.Error != null )
             {
-                statusWriter( "Error calculating Active Save File checksums: " + Environment.NewLine + e.Error.Message );
+                statusWriter( "计算活动存档校验和时出错：" + Environment.NewLine + e.Error.Message );
             }
             progressBar.Value = 0;
 

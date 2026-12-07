@@ -176,7 +176,7 @@ namespace TABSAT
 
             if( !Directory.Exists( savesDir ) )
             {
-                throw new ArgumentException( "The provided saves directory does not exist." );
+                throw new ArgumentException( "指定的存档目录不存在。" );
             }
 
             activeSavesDirInfo = new DirectoryInfo( savesDir );
@@ -207,7 +207,7 @@ namespace TABSAT
 
         private void savesFolderWatcher_OnChanged( object sender, FileSystemEventArgs e )
         {
-            //statusWriter( "Saves change (" + e.ChangeType + ") detected:\t" + e.FullPath );
+            //statusWriter( "Saves change (" + e.ChangeType + "）：\t" + e.FullPath );
             string baseName = Path.GetFileNameWithoutExtension( e.FullPath );
 
             //FileInfo checkInfo = new FileInfo( e.FullPath );
@@ -217,12 +217,12 @@ namespace TABSAT
             switch( e.ChangeType )
             {
                 case WatcherChangeTypes.Created:
-                    statusWriter( "New Save detected: " + baseName );
+                    statusWriter( "检测到新存档：" + baseName );
                     newSave = new SaveFile( newSaveInfo );
                     newSave.calculateChecksum( algo );
                     if( !activeSaves.TryAdd( baseName, newSave ) )
                     {
-                        statusWriter( "Conflict attempting to add a new Active Save record for: " + baseName );
+                        statusWriter( "尝试为以下存档新建活动存档记录时发生冲突：" + baseName );
                     }
                     else
                     {
@@ -230,10 +230,10 @@ namespace TABSAT
                     }
                     break;
                 case WatcherChangeTypes.Deleted:
-                    statusWriter( "Save deletion detected: " + baseName );
+                    statusWriter( "检测到存档被删除：" + baseName );
                     if( !activeSaves.TryRemove( baseName, out oldSave ) )
                     {
-                        statusWriter( "Conflict attempting to remove the Active Save record for: " + baseName );
+                        statusWriter( "尝试移除以下存档的活动存档记录时发生冲突：" + baseName );
                     }
                     else
                     {
@@ -251,7 +251,7 @@ namespace TABSAT
                             newSave.calculateChecksum( algo );
                             if( !activeSaves.TryUpdate( baseName, newSave, oldSave ) )
                             {
-                                statusWriter( "Conflict attempting to replace an existing Active Save record for: " + baseName );
+                                statusWriter( "尝试替换已有的活动存档记录时发生冲突：" + baseName );
                             }
                             else
                             {
@@ -265,7 +265,7 @@ namespace TABSAT
                     }
                     break;
                 default:
-                    statusWriter( "Unhandled Save change (" + e.ChangeType + ") detected:\t" + baseName );
+                    statusWriter( "检测到未处理的存档变更（" + e.ChangeType + "）：\t" + baseName );
                     break;
             }
         }
@@ -275,18 +275,18 @@ namespace TABSAT
 
             if( ignoreRestoredSave == save.baseName )
             {
-                Console.WriteLine( "Save restoration detected, skipping autobackup for: " + save.baseName );
+                Console.WriteLine( "检测到存档被还原，跳过自动备份：" + save.baseName );
                 ignoreRestoredSave = null;
             }
             else if( autoBackup )
             {
                 if( tryBackup( save ) )
                 {
-                    statusWriter( "Automatically backed up:\t" + save.baseName );
+                    statusWriter( "已自动备份：\t" + save.baseName );
                 }
                 else
                 {
-                    statusWriter( "Failed to automatically back up:\t" + save.baseName );
+                    statusWriter( "自动备份失败：\t" + save.baseName );
                 }
             }
 
@@ -337,14 +337,14 @@ namespace TABSAT
         internal void setAutoBackup( bool enabled )
         {
             autoBackup = enabled;
-            statusWriter( "Automatic Backup: " + ( enabled ? "Enabled." : "Disabled." ) );
+            statusWriter( "自动备份：" + ( enabled ? "已启用。" : "已禁用。" ) );
         }
 
         internal void startWatcher()
         {
             if( !savesFolderWatcher.EnableRaisingEvents )
             {
-                statusWriter( "Started monitoring TAB saves directory."/*: " + savesFolderWatcher.Path*/ );
+                statusWriter( "已开始监视《亿万僵尸》存档目录。"/*: " + savesFolderWatcher.Path*/ );
                 savesFolderWatcher.EnableRaisingEvents = true;
             }
         }
@@ -354,7 +354,7 @@ namespace TABSAT
             if( savesFolderWatcher.EnableRaisingEvents )
             {
                 savesFolderWatcher.EnableRaisingEvents = false;
-                statusWriter( "Stopped monitoring TAB saves directory." );
+                statusWriter( "已停止监视《亿万僵尸》存档目录。" );
             }
         }
             
@@ -372,17 +372,17 @@ namespace TABSAT
                 try
                 {
                     Directory.CreateDirectory( backupsDir );
-                    statusWriter( "Backups directory created." );
+                    statusWriter( "已创建备份目录。" );
                 }
                 catch( Exception ex )
                 {
-                    throw new ArgumentException( "The provided backup directory does not exist amd could not be created.", ex );
+                    throw new ArgumentException( "指定的备份目录不存在，且无法创建。", ex );
                 }
             }
             backupsDirectory = new DirectoryInfo( backupsDir );
 
             int backupsCount = backupsDirectory.GetFiles( TAB.SAVES_FILTER, SearchOption.AllDirectories ).Length;
-            statusWriter( "Calculating " + backupsCount + " Backups checksums." );
+            statusWriter( "正在计算 " + backupsCount + " 个备份的校验和。" );
             checksummedBackups.Clear();
             int i = 0;
 
@@ -394,7 +394,7 @@ namespace TABSAT
                     var saveFiles = timeDirectory.GetFiles( TAB.SAVES_FILTER );
                     if( saveFiles.Length != 1 )
                     {
-                        statusWriter( "Unexpected number of Backup Saves in: " + timeDirectory.FullName );
+                        statusWriter( "以下位置中的备份存档数量异常：" + timeDirectory.FullName );
                     }
                     else
                     {
@@ -414,7 +414,7 @@ namespace TABSAT
         {
             if( backupsDirectory == null )
             {
-                throw new InvalidOperationException( "No Backups directory has been set." );
+                throw new InvalidOperationException( "尚未设置备份目录。" );
             }
             return backupsDirectory.FullName;
         }
@@ -424,7 +424,7 @@ namespace TABSAT
             FileInfo[] newActiveSavesInfo = activeSavesDirInfo.GetFiles( TAB.SAVES_FILTER );
             if( !newActiveSavesInfo.Any() )
             {
-                statusWriter( "No Active Save Files found." );
+                statusWriter( "未找到活动存档。" );
                 activeSaves.Clear();
                 OnActiveSavesChanged( new ActiveSavesChangedEventArgs() );
                 return;
@@ -440,7 +440,7 @@ namespace TABSAT
                 {
                     if( !activeSaves.TryGetValue( baseName, out SaveFile oldSave ) )
                     {
-                        statusWriter( "Conflict attempting to compare an existing Active Save record for: " + baseName );
+                        statusWriter( "尝试比对已有的活动存档记录时发生冲突：" + baseName );
                         // It already just got deleted? So don't try add it now?
                     }
                     else
@@ -468,7 +468,7 @@ namespace TABSAT
             {
                 if( !activeSaves.TryAdd( entry.Key, entry.Value ) )
                 {
-                    statusWriter( "Conflict attempting to add a new Active Save record for: " + entry.Key );
+                    statusWriter( "尝试为以下存档新建活动存档记录时发生冲突：" + entry.Key );
                     // Already just been added? So don't try to add it now?
                 }
             }
@@ -478,7 +478,7 @@ namespace TABSAT
         internal bool calculateActiveChecksums( BackgroundWorker worker )
         {
             int savesCount = activeSaves.Count;
-            statusWriter( "Calculating " + savesCount + " Active Save File checksums." );
+            statusWriter( "正在计算 " + savesCount + " 个活动存档的校验和。" );
 
             bool anyIssues = false;
 
@@ -500,21 +500,21 @@ namespace TABSAT
         {
             if( !activeSaves.TryGetValue( baseName, out SaveFile save ) )
             {
-                throw new ArgumentException( "Invalid active save file name." );
+                throw new ArgumentException( "活动存档文件名无效。" );
             }
 
             if( save.getChecksum() == null )
             {
-                throw new InvalidOperationException( "This save file has not been checksummed to compare against backed up files." );
+                throw new InvalidOperationException( "该存档尚未计算校验和，无法与备份文件比对。" );
             }
 
             if( tryBackup( save ) )
             {
-                statusWriter( "Backed up:\t\t\t" + save.baseName );
+                statusWriter( "已备份：\t\t\t" + save.baseName );
             }
             else
             {
-                statusWriter( "Failed to back up:\t\t" + save.baseName );
+                statusWriter( "备份失败：\t\t" + save.baseName );
             }
 
             return isBackedUp( save );
@@ -531,7 +531,7 @@ namespace TABSAT
                 string checkFileBackupPath = Path.Combine( backupTimeDir, save.baseName + TAB.CHECK_EXTENSION );
                 if( File.Exists( saveFileBackupPath ) || File.Exists( checkFileBackupPath ) )
                 {
-                    statusWriter( "The save file backup already exists for the same name and last write time: " + save.file.FullName );
+                    statusWriter( "同名且最后修改时间相同的备份已存在：" + save.file.FullName );
                     return false;
                 }
 
@@ -544,7 +544,7 @@ namespace TABSAT
                     catch( Exception e )
                     {
                         Console.Error.WriteLine( e.Message );
-                        statusWriter( "There was a problem creating the directory for the backup file: " + backupTimeDir );
+                        statusWriter( "创建备份目录时出错：" + backupTimeDir );
                         return false;
                     }
                 }
@@ -559,7 +559,7 @@ namespace TABSAT
                 string checkFileActivePath = Path.Combine( save.file.DirectoryName, save.baseName + TAB.CHECK_EXTENSION );
                 if( !File.Exists( checkFileActivePath ) )
                 {
-                    statusWriter( "The check file does not exist: " + checkFileActivePath );
+                    statusWriter( "校验文件不存在：" + checkFileActivePath );
                     return false;
                 }
                 //statusWriter( "Copying: " + checkFileBackupPath );
@@ -611,7 +611,7 @@ namespace TABSAT
                 if( !File.Exists( backupSavePath ) )
                 {
                     //throw new ArgumentException
-                    statusWriter( "No Backup save file found: " + backupSavePath );
+                    statusWriter( "未找到备份存档文件：" + backupSavePath );
                     return false;
                 }
 
@@ -619,7 +619,7 @@ namespace TABSAT
                 if( !File.Exists( backupCheckPath ) )
                 {
                     //throw new ArgumentException
-                    statusWriter( "No Backup check file found: " + backupCheckPath );
+                    statusWriter( "未找到备份校验文件：" + backupCheckPath );
                     return false;
                 }
 
@@ -628,7 +628,7 @@ namespace TABSAT
                 //bool overwroteExisting = false;
                 if( File.Exists( restoreSavePath ) )
                 {
-                    Console.WriteLine( "Overwriting existing Save File: " + restoreSavePath );
+                    Console.WriteLine( "正在覆盖已有的存档文件：" + restoreSavePath );
                     //overwroteExisting = true;
                 }
                 File.Copy( backupSavePath, restoreSavePath, true );
@@ -644,7 +644,7 @@ namespace TABSAT
                 string restoreCheckPath = Path.Combine( activeSavesDirInfo.FullName, Path.GetFileName( backupCheckPath ) );
                 if( File.Exists( restoreCheckPath ) )
                 {
-                    Console.WriteLine( "Overwriting existing Check File: " + restoreCheckPath );
+                    Console.WriteLine( "正在覆盖已有的校验文件：" + restoreCheckPath );
                 }
                 File.Copy( backupCheckPath, restoreCheckPath, true );
                 // Also copy over timestamps
@@ -658,7 +658,7 @@ namespace TABSAT
                     //activeSaves[newSave.baseName] = newSave;
                     if( !activeSaves.TryAdd( newSave.baseName, newSave ) )
                     {
-                        statusWriter( "Conflict attempting to add a new Active Save record for: " + newSave.baseName );
+                        statusWriter( "尝试为以下存档新建活动存档记录时发生冲突：" + newSave.baseName );
                         // Already just been added? So don't try to add it now?
                     }
                 }

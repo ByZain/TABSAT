@@ -33,32 +33,32 @@ namespace TABSAT
             }
             catch( ApiException ae )
             {
-                statusWriter( "An error occured while checking for TABSAT updates. See https://www.githubstatus.com/ for more information." );
+                statusWriter( "检查 TABSAT 更新时出错，详情请见 https://www.githubstatus.com/ 。" );
                 Console.Error.WriteLine( "Update checking error:" + Environment.NewLine + ae.Message );
                 return;
             }
 
             if( releases.Count < 2 )
             {
-                statusWriter( "Unexpectedly few Releases were found." );
+                statusWriter( "找到的发布版本数量异常地少。" );
                 return;
             }
             
             var latest = releases[0];
             if( latest.TagName.Equals( lastKnownMasterTag ) )
             {
-                statusWriter( "You appear to be running an unversioned development build of TABSAT > v" + lastKnownMasterTag );
+                statusWriter( "你似乎正在运行无版本号的 TABSAT 开发版 > v" + lastKnownMasterTag );
                 return;
             }
 
             var previous = releases[1];
             if( previous.TagName.Equals( lastKnownMasterTag ) )
             {
-                statusWriter( "You are running the latest released version, TABSAT v" + latest.TagName );
+                statusWriter( "你正在运行最新发布版：TABSAT v" + latest.TagName );
             }
             else
             {
-                statusWriter( "An updated version is available, TABSAT v" + latest.TagName );
+                statusWriter( "有新版本可用：TABSAT v" + latest.TagName );
             }
         }
     }

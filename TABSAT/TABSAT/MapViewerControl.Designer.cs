@@ -122,7 +122,7 @@
             this.layersGroupBox.Size = new System.Drawing.Size(110, 318);
             this.layersGroupBox.TabIndex = 3;
             this.layersGroupBox.TabStop = false;
-            this.layersGroupBox.Text = "Show Layers";
+            this.layersGroupBox.Text = "显示图层";
             // 
             // navQuadLabel
             // 
@@ -131,7 +131,7 @@
             this.navQuadLabel.Name = "navQuadLabel";
             this.navQuadLabel.Size = new System.Drawing.Size(34, 39);
             this.navQuadLabel.TabIndex = 9;
-            this.navQuadLabel.Text = "Nav\r\nQuad\r\nZoom";
+            this.navQuadLabel.Text = "导航\r\n分区\r\n缩放";
             // 
             // navQuadsTrackBar
             // 
@@ -154,7 +154,7 @@
             this.navQuadsCheckBox.Name = "navQuadsCheckBox";
             this.navQuadsCheckBox.Size = new System.Drawing.Size(77, 17);
             this.navQuadsCheckBox.TabIndex = 8;
-            this.navQuadsCheckBox.Text = "NavQuads";
+            this.navQuadsCheckBox.Text = "导航分区";
             this.navQuadsCheckBox.UseVisualStyleBackColor = true;
             // 
             // directionCheckBox
@@ -164,7 +164,7 @@
             this.directionCheckBox.Name = "directionCheckBox";
             this.directionCheckBox.Size = new System.Drawing.Size(68, 17);
             this.directionCheckBox.TabIndex = 7;
-            this.directionCheckBox.Text = "Direction";
+            this.directionCheckBox.Text = "方向";
             this.directionCheckBox.UseVisualStyleBackColor = true;
             // 
             // navigableCheckBox
@@ -174,7 +174,7 @@
             this.navigableCheckBox.Name = "navigableCheckBox";
             this.navigableCheckBox.Size = new System.Drawing.Size(74, 17);
             this.navigableCheckBox.TabIndex = 5;
-            this.navigableCheckBox.Text = "Navigable";
+            this.navigableCheckBox.Text = "可通行";
             this.navigableCheckBox.UseVisualStyleBackColor = true;
             // 
             // activityCheckBox
@@ -184,7 +184,7 @@
             this.activityCheckBox.Name = "activityCheckBox";
             this.activityCheckBox.Size = new System.Drawing.Size(53, 17);
             this.activityCheckBox.TabIndex = 4;
-            this.activityCheckBox.Text = "Noise";
+            this.activityCheckBox.Text = "噪音";
             this.activityCheckBox.UseVisualStyleBackColor = true;
             // 
             // fogCheckBox
@@ -196,7 +196,7 @@
             this.fogCheckBox.Name = "fogCheckBox";
             this.fogCheckBox.Size = new System.Drawing.Size(44, 17);
             this.fogCheckBox.TabIndex = 3;
-            this.fogCheckBox.Text = "Fog";
+            this.fogCheckBox.Text = "迷雾";
             this.fogCheckBox.UseVisualStyleBackColor = true;
             // 
             // terrainCheckBox
@@ -208,7 +208,7 @@
             this.terrainCheckBox.Name = "terrainCheckBox";
             this.terrainCheckBox.Size = new System.Drawing.Size(59, 17);
             this.terrainCheckBox.TabIndex = 2;
-            this.terrainCheckBox.Text = "Terrain";
+            this.terrainCheckBox.Text = "地形";
             this.terrainCheckBox.UseVisualStyleBackColor = true;
             // 
             // distanceCheckBox
@@ -220,7 +220,7 @@
             this.distanceCheckBox.Name = "distanceCheckBox";
             this.distanceCheckBox.Size = new System.Drawing.Size(68, 17);
             this.distanceCheckBox.TabIndex = 6;
-            this.distanceCheckBox.Text = "Distance";
+            this.distanceCheckBox.Text = "距离";
             this.distanceCheckBox.UseVisualStyleBackColor = true;
             // 
             // swarmIsCheckBox
@@ -232,7 +232,7 @@
             this.swarmIsCheckBox.Name = "swarmIsCheckBox";
             this.swarmIsCheckBox.Size = new System.Drawing.Size(87, 17);
             this.swarmIsCheckBox.TabIndex = 14;
-            this.swarmIsCheckBox.Text = "Swarm Icons";
+            this.swarmIsCheckBox.Text = "僵尸潮图标";
             this.swarmIsCheckBox.UseVisualStyleBackColor = true;
             // 
             // gridCheckBox
@@ -242,7 +242,7 @@
             this.gridCheckBox.Name = "gridCheckBox";
             this.gridCheckBox.Size = new System.Drawing.Size(75, 17);
             this.gridCheckBox.TabIndex = 8;
-            this.gridCheckBox.Text = "Show Grid";
+            this.gridCheckBox.Text = "显示网格";
             this.gridCheckBox.UseVisualStyleBackColor = true;
             // 
             // zoomLabel
@@ -253,7 +253,7 @@
             this.zoomLabel.Name = "zoomLabel";
             this.zoomLabel.Size = new System.Drawing.Size(34, 26);
             this.zoomLabel.TabIndex = 4;
-            this.zoomLabel.Text = "Map\r\nZoom";
+            this.zoomLabel.Text = "地图\r\n缩放";
             // 
             // rotateCheckBox
             // 
@@ -264,7 +264,7 @@
             this.rotateCheckBox.Name = "rotateCheckBox";
             this.rotateCheckBox.Size = new System.Drawing.Size(58, 17);
             this.rotateCheckBox.TabIndex = 9;
-            this.rotateCheckBox.Text = "Rotate";
+            this.rotateCheckBox.Text = "旋转";
             this.rotateCheckBox.UseVisualStyleBackColor = true;
             // 
             // optionsGroupBox
@@ -277,7 +277,7 @@
             this.optionsGroupBox.Size = new System.Drawing.Size(110, 65);
             this.optionsGroupBox.TabIndex = 5;
             this.optionsGroupBox.TabStop = false;
-            this.optionsGroupBox.Text = "Options";
+            this.optionsGroupBox.Text = "选项";
             // 
             // vodsCheckBox
             // 
@@ -286,7 +286,7 @@
             this.vodsCheckBox.Name = "vodsCheckBox";
             this.vodsCheckBox.Size = new System.Drawing.Size(54, 17);
             this.vodsCheckBox.TabIndex = 6;
-            this.vodsCheckBox.Text = "VODs";
+            this.vodsCheckBox.Text = "僵尸村";
             this.vodsCheckBox.UseVisualStyleBackColor = true;
             // 
             // hugeCheckBox
@@ -298,7 +298,7 @@
             this.hugeCheckBox.Name = "hugeCheckBox";
             this.hugeCheckBox.Size = new System.Drawing.Size(95, 17);
             this.hugeCheckBox.TabIndex = 7;
-            this.hugeCheckBox.Text = "Huge Zombies";
+            this.hugeCheckBox.Text = "巨型僵尸";
             this.hugeCheckBox.UseVisualStyleBackColor = true;
             // 
             // pickablesCheckBox
@@ -310,7 +310,7 @@
             this.pickablesCheckBox.Name = "pickablesCheckBox";
             this.pickablesCheckBox.Size = new System.Drawing.Size(72, 17);
             this.pickablesCheckBox.TabIndex = 8;
-            this.pickablesCheckBox.Text = "Pickables";
+            this.pickablesCheckBox.Text = "可拾取物";
             this.pickablesCheckBox.UseVisualStyleBackColor = true;
             // 
             // removablesGroupBox
@@ -324,7 +324,7 @@
             this.removablesGroupBox.Size = new System.Drawing.Size(110, 92);
             this.removablesGroupBox.TabIndex = 9;
             this.removablesGroupBox.TabStop = false;
-            this.removablesGroupBox.Text = "Show Removables";
+            this.removablesGroupBox.Text = "显示可清除物";
             // 
             // joinableCheckBox
             // 
@@ -335,7 +335,7 @@
             this.joinableCheckBox.Name = "joinableCheckBox";
             this.joinableCheckBox.Size = new System.Drawing.Size(65, 17);
             this.joinableCheckBox.TabIndex = 9;
-            this.joinableCheckBox.Text = "Neutrals";
+            this.joinableCheckBox.Text = "中立建筑";
             this.joinableCheckBox.UseVisualStyleBackColor = true;
             // 
             // zombiesGroupBox
@@ -355,7 +355,7 @@
             this.zombiesGroupBox.Size = new System.Drawing.Size(110, 230);
             this.zombiesGroupBox.TabIndex = 10;
             this.zombiesGroupBox.TabStop = false;
-            this.zombiesGroupBox.Text = "Show Zombies";
+            this.zombiesGroupBox.Text = "显示僵尸";
             // 
             // swarmZsCheckBox
             // 
@@ -364,7 +364,7 @@
             this.swarmZsCheckBox.Name = "swarmZsCheckBox";
             this.swarmZsCheckBox.Size = new System.Drawing.Size(101, 17);
             this.swarmZsCheckBox.TabIndex = 21;
-            this.swarmZsCheckBox.Text = "Swarm Zombies";
+            this.swarmZsCheckBox.Text = "僵尸潮单位";
             this.swarmZsCheckBox.UseVisualStyleBackColor = true;
             // 
             // venomCheckBox
@@ -374,7 +374,7 @@
             this.venomCheckBox.Name = "venomCheckBox";
             this.venomCheckBox.Size = new System.Drawing.Size(59, 17);
             this.venomCheckBox.TabIndex = 20;
-            this.venomCheckBox.Text = "Venom";
+            this.venomCheckBox.Text = "毒液";
             this.venomCheckBox.UseVisualStyleBackColor = true;
             // 
             // harpyCheckBox
@@ -384,7 +384,7 @@
             this.harpyCheckBox.Name = "harpyCheckBox";
             this.harpyCheckBox.Size = new System.Drawing.Size(54, 17);
             this.harpyCheckBox.TabIndex = 19;
-            this.harpyCheckBox.Text = "Harpy";
+            this.harpyCheckBox.Text = "鹰身女妖";
             this.harpyCheckBox.UseVisualStyleBackColor = true;
             // 
             // strongCheckBox
@@ -394,7 +394,7 @@
             this.strongCheckBox.Name = "strongCheckBox";
             this.strongCheckBox.Size = new System.Drawing.Size(57, 17);
             this.strongCheckBox.TabIndex = 18;
-            this.strongCheckBox.Text = "Strong";
+            this.strongCheckBox.Text = "强壮";
             this.strongCheckBox.UseVisualStyleBackColor = true;
             // 
             // dressedCheckBox
@@ -404,7 +404,7 @@
             this.dressedCheckBox.Name = "dressedCheckBox";
             this.dressedCheckBox.Size = new System.Drawing.Size(65, 17);
             this.dressedCheckBox.TabIndex = 17;
-            this.dressedCheckBox.Text = "Dressed";
+            this.dressedCheckBox.Text = "盛装";
             this.dressedCheckBox.UseVisualStyleBackColor = true;
             // 
             // mediumCheckBox
@@ -414,7 +414,7 @@
             this.mediumCheckBox.Name = "mediumCheckBox";
             this.mediumCheckBox.Size = new System.Drawing.Size(63, 17);
             this.mediumCheckBox.TabIndex = 16;
-            this.mediumCheckBox.Text = "Medium";
+            this.mediumCheckBox.Text = "中等";
             this.mediumCheckBox.UseVisualStyleBackColor = true;
             // 
             // weakCheckBox
@@ -424,7 +424,7 @@
             this.weakCheckBox.Name = "weakCheckBox";
             this.weakCheckBox.Size = new System.Drawing.Size(55, 17);
             this.weakCheckBox.TabIndex = 15;
-            this.weakCheckBox.Text = "Weak";
+            this.weakCheckBox.Text = "虚弱";
             this.weakCheckBox.UseVisualStyleBackColor = true;
             // 
             // MapViewerControl

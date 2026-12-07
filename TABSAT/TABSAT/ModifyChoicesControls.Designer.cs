@@ -154,7 +154,7 @@
             this.generalGroupBox.Size = new System.Drawing.Size(581, 44);
             this.generalGroupBox.TabIndex = 7;
             this.generalGroupBox.TabStop = false;
-            this.generalGroupBox.Text = "General Rules";
+            this.generalGroupBox.Text = "通用规则";
             // 
             // removeReclaimablesCheckBox
             // 
@@ -163,7 +163,7 @@
             this.removeReclaimablesCheckBox.Name = "removeReclaimablesCheckBox";
             this.removeReclaimablesCheckBox.Size = new System.Drawing.Size(210, 17);
             this.removeReclaimablesCheckBox.TabIndex = 3;
-            this.removeReclaimablesCheckBox.Text = "Remove neutral buildings and loot piles";
+            this.removeReclaimablesCheckBox.Text = "移除中立建筑与可拾取物";
             this.removeReclaimablesCheckBox.UseVisualStyleBackColor = true;
             // 
             // disableMayorsCheckBox
@@ -173,7 +173,7 @@
             this.disableMayorsCheckBox.Name = "disableMayorsCheckBox";
             this.disableMayorsCheckBox.Size = new System.Drawing.Size(98, 17);
             this.disableMayorsCheckBox.TabIndex = 2;
-            this.disableMayorsCheckBox.Text = "Disable Mayors";
+            this.disableMayorsCheckBox.Text = "禁用市长";
             this.disableMayorsCheckBox.UseVisualStyleBackColor = true;
             // 
             // themeComboBox
@@ -193,7 +193,7 @@
             this.themeCheckBox.Name = "themeCheckBox";
             this.themeCheckBox.Size = new System.Drawing.Size(107, 17);
             this.themeCheckBox.TabIndex = 1;
-            this.themeCheckBox.Text = "Change theme to";
+            this.themeCheckBox.Text = "更改地图主题为";
             this.themeCheckBox.UseVisualStyleBackColor = true;
             // 
             // swarmsGroupBox
@@ -209,7 +209,7 @@
             this.swarmsGroupBox.Size = new System.Drawing.Size(207, 112);
             this.swarmsGroupBox.TabIndex = 6;
             this.swarmsGroupBox.TabStop = false;
-            this.swarmsGroupBox.Text = "Swarms (Waves)";
+            this.swarmsGroupBox.Text = "僵尸潮（波次）";
             // 
             // swarmsLabel
             // 
@@ -218,7 +218,7 @@
             this.swarmsLabel.Name = "swarmsLabel";
             this.swarmsLabel.Size = new System.Drawing.Size(93, 13);
             this.swarmsLabel.TabIndex = 5;
-            this.swarmsLabel.Text = "Spawn Directions:";
+            this.swarmsLabel.Text = "来向数量：";
             // 
             // swarmHardComboBox
             // 
@@ -249,7 +249,7 @@
             this.swarmsFasterCheckBox.Name = "swarmsFasterCheckBox";
             this.swarmsFasterCheckBox.Size = new System.Drawing.Size(181, 17);
             this.swarmsFasterCheckBox.TabIndex = 0;
-            this.swarmsFasterCheckBox.Text = "Set to 50 Days Challenge timings";
+            this.swarmsFasterCheckBox.Text = "采用 50 天挑战的波次时间表";
             this.swarmsFasterCheckBox.UseVisualStyleBackColor = true;
             // 
             // swarmsHardCheckBox
@@ -259,7 +259,7 @@
             this.swarmsHardCheckBox.Name = "swarmsHardCheckBox";
             this.swarmsHardCheckBox.Size = new System.Drawing.Size(50, 17);
             this.swarmsHardCheckBox.TabIndex = 4;
-            this.swarmsHardCheckBox.Text = "Later";
+            this.swarmsHardCheckBox.Text = "后期";
             this.swarmsHardCheckBox.UseVisualStyleBackColor = true;
             // 
             // swarmsEasyCheckBox
@@ -269,7 +269,7 @@
             this.swarmsEasyCheckBox.Name = "swarmsEasyCheckBox";
             this.swarmsEasyCheckBox.Size = new System.Drawing.Size(55, 17);
             this.swarmsEasyCheckBox.TabIndex = 2;
-            this.swarmsEasyCheckBox.Text = "Earlier";
+            this.swarmsEasyCheckBox.Text = "前期";
             this.swarmsEasyCheckBox.UseVisualStyleBackColor = true;
             // 
             // fogGroupBox
@@ -282,7 +282,7 @@
             this.fogGroupBox.Size = new System.Drawing.Size(368, 112);
             this.fogGroupBox.TabIndex = 5;
             this.fogGroupBox.TabStop = false;
-            this.fogGroupBox.Text = "Fog of War";
+            this.fogGroupBox.Text = "战争迷雾";
             // 
             // fogRemoveRadioButton
             // 
@@ -293,7 +293,7 @@
             this.fogRemoveRadioButton.Size = new System.Drawing.Size(86, 17);
             this.fogRemoveRadioButton.TabIndex = 6;
             this.fogRemoveRadioButton.TabStop = true;
-            this.fogRemoveRadioButton.Text = "Remove Fog";
+            this.fogRemoveRadioButton.Text = "移除迷雾";
             this.fogRemoveRadioButton.UseVisualStyleBackColor = true;
             // 
             // fogShowFullRadioButton
@@ -303,7 +303,7 @@
             this.fogShowFullRadioButton.Name = "fogShowFullRadioButton";
             this.fogShowFullRadioButton.Size = new System.Drawing.Size(125, 17);
             this.fogShowFullRadioButton.TabIndex = 4;
-            this.fogShowFullRadioButton.Text = "Grant Full Map Vision";
+            this.fogShowFullRadioButton.Text = "获得全图视野";
             this.fogShowFullRadioButton.UseVisualStyleBackColor = true;
             // 
             // warehousesGroupBox
@@ -318,7 +318,7 @@
             this.warehousesGroupBox.Size = new System.Drawing.Size(115, 112);
             this.warehousesGroupBox.TabIndex = 4;
             this.warehousesGroupBox.TabStop = false;
-            this.warehousesGroupBox.Text = "Fill Storage";
+            this.warehousesGroupBox.Text = "填充仓库";
             // 
             // warehousesFillOilCheckBox
             // 
@@ -327,7 +327,7 @@
             this.warehousesFillOilCheckBox.Name = "warehousesFillOilCheckBox";
             this.warehousesFillOilCheckBox.Size = new System.Drawing.Size(38, 17);
             this.warehousesFillOilCheckBox.TabIndex = 4;
-            this.warehousesFillOilCheckBox.Text = "Oil";
+            this.warehousesFillOilCheckBox.Text = "石油";
             this.warehousesFillOilCheckBox.UseVisualStyleBackColor = true;
             // 
             // warehousesFillIronCheckBox
@@ -337,7 +337,7 @@
             this.warehousesFillIronCheckBox.Name = "warehousesFillIronCheckBox";
             this.warehousesFillIronCheckBox.Size = new System.Drawing.Size(44, 17);
             this.warehousesFillIronCheckBox.TabIndex = 3;
-            this.warehousesFillIronCheckBox.Text = "Iron";
+            this.warehousesFillIronCheckBox.Text = "铁";
             this.warehousesFillIronCheckBox.UseVisualStyleBackColor = true;
             // 
             // warehousesFillWoodCheckBox
@@ -347,7 +347,7 @@
             this.warehousesFillWoodCheckBox.Name = "warehousesFillWoodCheckBox";
             this.warehousesFillWoodCheckBox.Size = new System.Drawing.Size(55, 17);
             this.warehousesFillWoodCheckBox.TabIndex = 1;
-            this.warehousesFillWoodCheckBox.Text = "Wood";
+            this.warehousesFillWoodCheckBox.Text = "木材";
             this.warehousesFillWoodCheckBox.UseVisualStyleBackColor = true;
             // 
             // warehousesFillStoneCheckBox
@@ -357,17 +357,17 @@
             this.warehousesFillStoneCheckBox.Name = "warehousesFillStoneCheckBox";
             this.warehousesFillStoneCheckBox.Size = new System.Drawing.Size(54, 17);
             this.warehousesFillStoneCheckBox.TabIndex = 2;
-            this.warehousesFillStoneCheckBox.Text = "Stone";
+            this.warehousesFillStoneCheckBox.Text = "石料";
             this.warehousesFillStoneCheckBox.UseVisualStyleBackColor = true;
             // 
             // warehousesFillGoldCheckBox
             // 
             this.warehousesFillGoldCheckBox.AutoSize = true;
-            this.warehousesFillGoldCheckBox.Location = new System.Drawing.Point(69, 19);
+            this.warehousesFillGoldCheckBox.Location = new System.Drawing.Point(66, 19);
             this.warehousesFillGoldCheckBox.Name = "warehousesFillGoldCheckBox";
             this.warehousesFillGoldCheckBox.Size = new System.Drawing.Size(48, 17);
             this.warehousesFillGoldCheckBox.TabIndex = 0;
-            this.warehousesFillGoldCheckBox.Text = "Gold";
+            this.warehousesFillGoldCheckBox.Text = "金币";
             this.warehousesFillGoldCheckBox.UseVisualStyleBackColor = true;
             // 
             // mutantGroupBox
@@ -384,7 +384,7 @@
             this.mutantGroupBox.Size = new System.Drawing.Size(460, 112);
             this.mutantGroupBox.TabIndex = 2;
             this.mutantGroupBox.TabStop = false;
-            this.mutantGroupBox.Text = "Mutants";
+            this.mutantGroupBox.Text = "变异者";
             // 
             // mutantsReplaceAllComboBox
             // 
@@ -393,8 +393,8 @@
             this.mutantsReplaceAllComboBox.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.mutantsReplaceAllComboBox.FormattingEnabled = true;
             this.mutantsReplaceAllComboBox.Items.AddRange(new object[] {
-            "Mutants with Giants",
-            "Giants with Mutants"});
+            "变异者换巨人",
+            "巨人换变异者"});
             this.mutantsReplaceAllComboBox.Location = new System.Drawing.Point(335, 17);
             this.mutantsReplaceAllComboBox.Name = "mutantsReplaceAllComboBox";
             this.mutantsReplaceAllComboBox.Size = new System.Drawing.Size(117, 21);
@@ -407,8 +407,8 @@
             this.mutantsMoveGlobalComboBox.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.mutantsMoveGlobalComboBox.FormattingEnabled = true;
             this.mutantsMoveGlobalComboBox.Items.AddRange(new object[] {
-            "anywhere on the map",
-            "per compass quadrant"});
+            "全图范围",
+            "按方位象限"});
             this.mutantsMoveGlobalComboBox.Location = new System.Drawing.Point(321, 63);
             this.mutantsMoveGlobalComboBox.Name = "mutantsMoveGlobalComboBox";
             this.mutantsMoveGlobalComboBox.Size = new System.Drawing.Size(131, 21);
@@ -421,8 +421,8 @@
             this.mutantsMoveWhatComboBox.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.mutantsMoveWhatComboBox.FormattingEnabled = true;
             this.mutantsMoveWhatComboBox.Items.AddRange(new object[] {
-            "Giant",
-            "Mutant"});
+            "巨人",
+            "变异者"});
             this.mutantsMoveWhatComboBox.Location = new System.Drawing.Point(395, 40);
             this.mutantsMoveWhatComboBox.Name = "mutantsMoveWhatComboBox";
             this.mutantsMoveWhatComboBox.Size = new System.Drawing.Size(57, 21);
@@ -436,18 +436,18 @@
             this.mutantsMoveRadio.Name = "mutantsMoveRadio";
             this.mutantsMoveRadio.Size = new System.Drawing.Size(155, 17);
             this.mutantsMoveRadio.TabIndex = 5;
-            this.mutantsMoveRadio.Text = "Move Mutants onto farthest";
+            this.mutantsMoveRadio.Text = "将变异者移到最远的";
             this.mutantsMoveRadio.UseVisualStyleBackColor = true;
             // 
             // mutantMoveCCLabel
             // 
             this.mutantMoveCCLabel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.mutantMoveCCLabel.AutoSize = true;
-            this.mutantMoveCCLabel.Location = new System.Drawing.Point(262, 67);
+            this.mutantMoveCCLabel.Location = new System.Drawing.Point(248, 67);
             this.mutantMoveCCLabel.Name = "mutantMoveCCLabel";
             this.mutantMoveCCLabel.Size = new System.Drawing.Size(62, 13);
             this.mutantMoveCCLabel.TabIndex = 0;
-            this.mutantMoveCCLabel.Text = "from the CC";
+            this.mutantMoveCCLabel.Text = "（距中心）";
             // 
             // mutantsReplaceAllRadio
             // 
@@ -459,7 +459,7 @@
             this.mutantsReplaceAllRadio.Size = new System.Drawing.Size(96, 17);
             this.mutantsReplaceAllRadio.TabIndex = 2;
             this.mutantsReplaceAllRadio.TabStop = true;
-            this.mutantsReplaceAllRadio.Text = "Replace all the";
+            this.mutantsReplaceAllRadio.Text = "将全部";
             this.mutantsReplaceAllRadio.UseVisualStyleBackColor = true;
             // 
             // ccExtraGroupBox
@@ -482,7 +482,7 @@
             this.ccExtraGroupBox.Size = new System.Drawing.Size(206, 112);
             this.ccExtraGroupBox.TabIndex = 3;
             this.ccExtraGroupBox.TabStop = false;
-            this.ccExtraGroupBox.Text = "Command Center Extra Supplies";
+            this.ccExtraGroupBox.Text = "指挥中心额外补给";
             // 
             // giftComboBox
             // 
@@ -491,9 +491,9 @@
             this.giftComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.giftComboBox.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.giftComboBox.FormattingEnabled = true;
-            this.giftComboBox.Location = new System.Drawing.Point(42, 85);
+            this.giftComboBox.Location = new System.Drawing.Point(48, 85);
             this.giftComboBox.Name = "giftComboBox";
-            this.giftComboBox.Size = new System.Drawing.Size(111, 21);
+            this.giftComboBox.Size = new System.Drawing.Size(105, 21);
             this.giftComboBox.TabIndex = 7;
             // 
             // ccFoodNumericUpDown
@@ -610,7 +610,7 @@
             this.ccGiftCheckBox.Name = "ccGiftCheckBox";
             this.ccGiftCheckBox.Size = new System.Drawing.Size(42, 17);
             this.ccGiftCheckBox.TabIndex = 8;
-            this.ccGiftCheckBox.Text = "Gift";
+            this.ccGiftCheckBox.Text = "赠送";
             this.ccGiftCheckBox.UseVisualStyleBackColor = true;
             // 
             // bonusLabel
@@ -621,7 +621,7 @@
             this.bonusLabel.Name = "bonusLabel";
             this.bonusLabel.Size = new System.Drawing.Size(12, 13);
             this.bonusLabel.TabIndex = 5;
-            this.bonusLabel.Text = "x";
+            this.bonusLabel.Text = "×";
             // 
             // ccExtraWorkersLabel
             // 
@@ -660,7 +660,7 @@
             this.ccExtraWorkersCheckBox.Name = "ccExtraWorkersCheckBox";
             this.ccExtraWorkersCheckBox.Size = new System.Drawing.Size(66, 17);
             this.ccExtraWorkersCheckBox.TabIndex = 5;
-            this.ccExtraWorkersCheckBox.Text = "Workers";
+            this.ccExtraWorkersCheckBox.Text = "工人";
             this.ccExtraWorkersCheckBox.UseVisualStyleBackColor = true;
             // 
             // ccExtraEnergyCheckBox
@@ -670,7 +670,7 @@
             this.ccExtraEnergyCheckBox.Name = "ccExtraEnergyCheckBox";
             this.ccExtraEnergyCheckBox.Size = new System.Drawing.Size(59, 17);
             this.ccExtraEnergyCheckBox.TabIndex = 3;
-            this.ccExtraEnergyCheckBox.Text = "Energy";
+            this.ccExtraEnergyCheckBox.Text = "能源";
             this.ccExtraEnergyCheckBox.UseVisualStyleBackColor = true;
             // 
             // ccExtraFoodCheckBox
@@ -680,7 +680,7 @@
             this.ccExtraFoodCheckBox.Name = "ccExtraFoodCheckBox";
             this.ccExtraFoodCheckBox.Size = new System.Drawing.Size(50, 17);
             this.ccExtraFoodCheckBox.TabIndex = 1;
-            this.ccExtraFoodCheckBox.Text = "Food";
+            this.ccExtraFoodCheckBox.Text = "食物";
             this.ccExtraFoodCheckBox.UseVisualStyleBackColor = true;
             // 
             // vodGroupBox
@@ -698,7 +698,7 @@
             this.vodGroupBox.Size = new System.Drawing.Size(369, 112);
             this.vodGroupBox.TabIndex = 1;
             this.vodGroupBox.TabStop = false;
-            this.vodGroupBox.Text = "Villages of Doom";
+            this.vodGroupBox.Text = "僵尸村";
             // 
             // vodScaleLabel
             // 
@@ -707,7 +707,7 @@
             this.vodScaleLabel.Name = "vodScaleLabel";
             this.vodScaleLabel.Size = new System.Drawing.Size(116, 13);
             this.vodScaleLabel.TabIndex = 9;
-            this.vodScaleLabel.Text = "Building Count Scale %";
+            this.vodScaleLabel.Text = "建筑数量缩放 %";
             // 
             // vodStackCityHallsNumericUpDown
             // 
@@ -739,7 +739,7 @@
             this.vodCityHallsCheckBox.Name = "vodCityHallsCheckBox";
             this.vodCityHallsCheckBox.Size = new System.Drawing.Size(69, 17);
             this.vodCityHallsCheckBox.TabIndex = 7;
-            this.vodCityHallsCheckBox.Text = "City Halls";
+            this.vodCityHallsCheckBox.Text = "市政厅";
             this.vodCityHallsCheckBox.UseVisualStyleBackColor = true;
             // 
             // vodStackTavernsNumericUpDown
@@ -773,7 +773,7 @@
             this.vodTavernsCheckBox.Name = "vodTavernsCheckBox";
             this.vodTavernsCheckBox.Size = new System.Drawing.Size(65, 17);
             this.vodTavernsCheckBox.TabIndex = 5;
-            this.vodTavernsCheckBox.Text = "Taverns";
+            this.vodTavernsCheckBox.Text = "酒馆";
             this.vodTavernsCheckBox.UseVisualStyleBackColor = true;
             // 
             // vodStackDwellingsNumericUpDown
@@ -807,7 +807,7 @@
             this.vodDwellingCheckBox.Name = "vodDwellingCheckBox";
             this.vodDwellingCheckBox.Size = new System.Drawing.Size(71, 17);
             this.vodDwellingCheckBox.TabIndex = 3;
-            this.vodDwellingCheckBox.Text = "Dwellings";
+            this.vodDwellingCheckBox.Text = "住宅";
             this.vodDwellingCheckBox.UseVisualStyleBackColor = true;
             // 
             // zombieScalingGroupBox
@@ -824,7 +824,7 @@
             this.zombieScalingGroupBox.Size = new System.Drawing.Size(581, 148);
             this.zombieScalingGroupBox.TabIndex = 0;
             this.zombieScalingGroupBox.TabStop = false;
-            this.zombieScalingGroupBox.Text = "Zombie Population Count Scaling %";
+            this.zombieScalingGroupBox.Text = "僵尸数量缩放 %";
             // 
             // zombieScaleMutantNumericUpDown
             // 
@@ -880,7 +880,7 @@
             this.zombieScaleMutantCheckBox.Name = "zombieScaleMutantCheckBox";
             this.zombieScaleMutantCheckBox.Size = new System.Drawing.Size(64, 17);
             this.zombieScaleMutantCheckBox.TabIndex = 5;
-            this.zombieScaleMutantCheckBox.Text = "Mutants";
+            this.zombieScaleMutantCheckBox.Text = "变异者";
             this.zombieScaleMutantCheckBox.UseVisualStyleBackColor = true;
             // 
             // nonHugeGroupsPanel
@@ -921,7 +921,7 @@
             this.zombieStateLabel.Name = "zombieStateLabel";
             this.zombieStateLabel.Size = new System.Drawing.Size(121, 13);
             this.zombieStateLabel.TabIndex = 21;
-            this.zombieStateLabel.Text = "Non-Huge zombie state:";
+            this.zombieStateLabel.Text = "非巨型僵尸状态：";
             // 
             // bothRadioButton
             // 
@@ -932,7 +932,7 @@
             this.bothRadioButton.Size = new System.Drawing.Size(47, 17);
             this.bothRadioButton.TabIndex = 2;
             this.bothRadioButton.TabStop = true;
-            this.bothRadioButton.Text = "Both";
+            this.bothRadioButton.Text = "全部";
             this.bothRadioButton.UseVisualStyleBackColor = true;
             // 
             // zombieScaleHarpyNumericUpDown
@@ -964,7 +964,7 @@
             this.idleRadioButton.Name = "idleRadioButton";
             this.idleRadioButton.Size = new System.Drawing.Size(42, 17);
             this.idleRadioButton.TabIndex = 1;
-            this.idleRadioButton.Text = "Idle";
+            this.idleRadioButton.Text = "静止";
             this.idleRadioButton.UseVisualStyleBackColor = true;
             // 
             // zombieScaleVenomNumericUpDown
@@ -996,7 +996,7 @@
             this.activeRadioButton.Name = "activeRadioButton";
             this.activeRadioButton.Size = new System.Drawing.Size(55, 17);
             this.activeRadioButton.TabIndex = 0;
-            this.activeRadioButton.Text = "Active";
+            this.activeRadioButton.Text = "活动";
             this.activeRadioButton.UseVisualStyleBackColor = true;
             // 
             // zombieScaleStrongNumericUpDown
@@ -1028,7 +1028,7 @@
             this.zombieScaleWeakCheckBox.Name = "zombieScaleWeakCheckBox";
             this.zombieScaleWeakCheckBox.Size = new System.Drawing.Size(55, 17);
             this.zombieScaleWeakCheckBox.TabIndex = 7;
-            this.zombieScaleWeakCheckBox.Text = "Weak";
+            this.zombieScaleWeakCheckBox.Text = "虚弱";
             this.zombieScaleWeakCheckBox.UseVisualStyleBackColor = true;
             // 
             // zombieScaleDressedNumericUpDown
@@ -1060,7 +1060,7 @@
             this.zombieScaleMediumCheckBox.Name = "zombieScaleMediumCheckBox";
             this.zombieScaleMediumCheckBox.Size = new System.Drawing.Size(63, 17);
             this.zombieScaleMediumCheckBox.TabIndex = 9;
-            this.zombieScaleMediumCheckBox.Text = "Medium";
+            this.zombieScaleMediumCheckBox.Text = "中等";
             this.zombieScaleMediumCheckBox.UseVisualStyleBackColor = true;
             // 
             // zombieScaleMediumNumericUpDown
@@ -1114,7 +1114,7 @@
             this.harpyLabel.Name = "harpyLabel";
             this.harpyLabel.Size = new System.Drawing.Size(41, 13);
             this.harpyLabel.TabIndex = 27;
-            this.harpyLabel.Text = "(Witch)";
+            this.harpyLabel.Text = "";
             this.harpyLabel.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // dressedLabel
@@ -1124,7 +1124,7 @@
             this.dressedLabel.Name = "dressedLabel";
             this.dressedLabel.Size = new System.Drawing.Size(60, 13);
             this.dressedLabel.TabIndex = 26;
-            this.dressedLabel.Text = "(Executive)";
+            this.dressedLabel.Text = "";
             this.dressedLabel.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // venomLabel
@@ -1134,7 +1134,7 @@
             this.venomLabel.Name = "venomLabel";
             this.venomLabel.Size = new System.Drawing.Size(43, 13);
             this.venomLabel.TabIndex = 25;
-            this.venomLabel.Text = "(Spitter)";
+            this.venomLabel.Text = "";
             this.venomLabel.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // strongLabel
@@ -1144,7 +1144,7 @@
             this.strongLabel.Name = "strongLabel";
             this.strongLabel.Size = new System.Drawing.Size(49, 13);
             this.strongLabel.TabIndex = 24;
-            this.strongLabel.Text = "(Chubby)";
+            this.strongLabel.Text = "";
             this.strongLabel.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // runnerLabel
@@ -1154,7 +1154,7 @@
             this.runnerLabel.Name = "runnerLabel";
             this.runnerLabel.Size = new System.Drawing.Size(48, 13);
             this.runnerLabel.TabIndex = 23;
-            this.runnerLabel.Text = "(Runner)";
+            this.runnerLabel.Text = "";
             this.runnerLabel.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // walkerLabel
@@ -1164,7 +1164,7 @@
             this.walkerLabel.Name = "walkerLabel";
             this.walkerLabel.Size = new System.Drawing.Size(47, 13);
             this.walkerLabel.TabIndex = 22;
-            this.walkerLabel.Text = "(Walker)";
+            this.walkerLabel.Text = "";
             this.walkerLabel.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // zombieScaleDressedCheckBox
@@ -1174,7 +1174,7 @@
             this.zombieScaleDressedCheckBox.Name = "zombieScaleDressedCheckBox";
             this.zombieScaleDressedCheckBox.Size = new System.Drawing.Size(65, 17);
             this.zombieScaleDressedCheckBox.TabIndex = 11;
-            this.zombieScaleDressedCheckBox.Text = "Dressed";
+            this.zombieScaleDressedCheckBox.Text = "盛装";
             this.zombieScaleDressedCheckBox.UseVisualStyleBackColor = true;
             // 
             // zombieScaleStrongCheckBox
@@ -1184,7 +1184,7 @@
             this.zombieScaleStrongCheckBox.Name = "zombieScaleStrongCheckBox";
             this.zombieScaleStrongCheckBox.Size = new System.Drawing.Size(57, 17);
             this.zombieScaleStrongCheckBox.TabIndex = 13;
-            this.zombieScaleStrongCheckBox.Text = "Strong";
+            this.zombieScaleStrongCheckBox.Text = "强壮";
             this.zombieScaleStrongCheckBox.UseVisualStyleBackColor = true;
             // 
             // zombieScaleHarpyCheckBox
@@ -1194,7 +1194,7 @@
             this.zombieScaleHarpyCheckBox.Name = "zombieScaleHarpyCheckBox";
             this.zombieScaleHarpyCheckBox.Size = new System.Drawing.Size(54, 17);
             this.zombieScaleHarpyCheckBox.TabIndex = 17;
-            this.zombieScaleHarpyCheckBox.Text = "Harpy";
+            this.zombieScaleHarpyCheckBox.Text = "鹰身女妖";
             this.zombieScaleHarpyCheckBox.UseVisualStyleBackColor = true;
             // 
             // zombieScaleVenomCheckBox
@@ -1204,7 +1204,7 @@
             this.zombieScaleVenomCheckBox.Name = "zombieScaleVenomCheckBox";
             this.zombieScaleVenomCheckBox.Size = new System.Drawing.Size(59, 17);
             this.zombieScaleVenomCheckBox.TabIndex = 15;
-            this.zombieScaleVenomCheckBox.Text = "Venom";
+            this.zombieScaleVenomCheckBox.Text = "毒液";
             this.zombieScaleVenomCheckBox.UseVisualStyleBackColor = true;
             // 
             // panel1
@@ -1247,7 +1247,7 @@
             this.zombieScaleAllCheckBox.Name = "zombieScaleAllCheckBox";
             this.zombieScaleAllCheckBox.Size = new System.Drawing.Size(103, 17);
             this.zombieScaleAllCheckBox.TabIndex = 1;
-            this.zombieScaleAllCheckBox.Text = "Non-Huge types";
+            this.zombieScaleAllCheckBox.Text = "非巨型类型";
             this.zombieScaleAllCheckBox.UseVisualStyleBackColor = true;
             // 
             // zombieScaleGiantCheckBox
@@ -1258,7 +1258,7 @@
             this.zombieScaleGiantCheckBox.Name = "zombieScaleGiantCheckBox";
             this.zombieScaleGiantCheckBox.Size = new System.Drawing.Size(56, 17);
             this.zombieScaleGiantCheckBox.TabIndex = 3;
-            this.zombieScaleGiantCheckBox.Text = "Giants";
+            this.zombieScaleGiantCheckBox.Text = "巨人";
             this.zombieScaleGiantCheckBox.UseVisualStyleBackColor = true;
             // 
             // groupsFlowLayoutPanel

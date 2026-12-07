@@ -44,7 +44,7 @@ namespace TABSAT
 
             editingState = EditingState.CHOOSING_SAVE;
 
-            saveOpenFileDialog.Filter = "TAB Save Files|" + TAB.SAVES_FILTER;// + "|Data files|*.dat";
+            saveOpenFileDialog.Filter = "亿万僵尸存档|" + TAB.SAVES_FILTER;// + "|Data files|*.dat";
             saveOpenFileDialog.InitialDirectory = savesDirectory;
         }
 
@@ -80,7 +80,7 @@ namespace TABSAT
                             editingState != EditingState.MANUAL_EXTRACTED &&
                             editingState != EditingState.PROBLEM_ENCOUNTED )
                         {
-                            throw new InvalidOperationException( "Invalid new state: " + newState + " for current state: " + editingState );
+                            throw new InvalidOperationException( "无效的新状态：" + newState + "；当前状态：" + editingState );
                         }
                         if( editingState == EditingState.MANUAL_EXTRACTED )
                         {
@@ -99,7 +99,7 @@ namespace TABSAT
                         if( editingState != EditingState.CHOOSING_SAVE &&
                             editingState != EditingState.SAVE_CHOSEN )
                         {
-                            throw new InvalidOperationException( "Invalid new state: " + newState + " for current state: " + editingState );
+                            throw new InvalidOperationException( "无效的新状态：" + newState + "；当前状态：" + editingState );
                         }
                         editingState = newState;
 
@@ -120,7 +120,7 @@ namespace TABSAT
                             editingState != EditingState.MANUAL_EXTRACTED &&
                             editingState != EditingState.MANUAL_REPACKING )
                         {
-                            throw new InvalidOperationException( "Invalid new state: " + newState + " for current state: " + editingState );
+                            throw new InvalidOperationException( "无效的新状态：" + newState + "；当前状态：" + editingState );
                         }
                         // Did we fail during a work sequence that would end after extraction or after repacking?
                         bool wasJustExtracting = editingState == EditingState.MANUAL_EXTRACTING || editingState == EditingState.MANUAL_EXTRACTED;
@@ -138,7 +138,7 @@ namespace TABSAT
                         if( editingState != EditingState.QUICK_REPACKING &&
                             editingState != EditingState.MANUAL_REPACKING )
                         {
-                            throw new InvalidOperationException( "Invalid new state: " + newState + " for current state: " + editingState );
+                            throw new InvalidOperationException( "无效的新状态：" + newState + "；当前状态：" + editingState );
                         }
                         if( editingState == EditingState.MANUAL_REPACKING )
                         {
@@ -156,7 +156,7 @@ namespace TABSAT
                         considerStoppingReflector( reflectorStopExtractCheckBox.Checked );
                         break;
                     default:
-                        throw new NotImplementedException( "Unimplemented EditingState: " + newState );
+                        throw new NotImplementedException( "未实现的编辑状态：" + newState );
                 }
             }
         }
@@ -206,14 +206,14 @@ namespace TABSAT
 
         private void updateButtonsAfterManualRepacking()
         {
-            extractRepackSaveButton.Text = "Manual Modify";
-            quickSkipSaveButton.Text = "Quick Modify";
+            extractRepackSaveButton.Text = "手动修改";
+            quickSkipSaveButton.Text = "快速修改";
         }
 
         private void updateButtonsBeforeManualRepacking()
         {
-            extractRepackSaveButton.Text = "Repack the Save File";
-            quickSkipSaveButton.Text = "Skip repacking";
+            extractRepackSaveButton.Text = "重新打包存档";
+            quickSkipSaveButton.Text = "跳过打包";
             extractRepackSaveButton.Enabled = true;
             quickSkipSaveButton.Enabled = true;
 
@@ -248,7 +248,7 @@ namespace TABSAT
                 if( TAB.IsFileWithinDirectory( saveFile, BackupsManager.DEFAULT_BACKUP_DIRECTORY ) )    // Maybe could use a dynamic value for the current backups directory, from the other tab's BackupManager...
                 {
                     // Editing a backup will not trigger a checksum update once the modified file is repacked, confuses AutoBackup UI
-                    statusWriter( "Please do not modify files within the backups directory: " + saveFile );
+                    statusWriter( "请不要修改备份目录中的文件：" + saveFile );
                     return;
                 }
 
@@ -316,7 +316,7 @@ namespace TABSAT
                 {
                     // Remove the extracted files
                     modifyManager.removeDecryptedDir();
-                    statusWriter( "Removed extracted files." );
+                    statusWriter( "已删除解包出的文件。" );
                 }
             }
 
@@ -327,7 +327,7 @@ namespace TABSAT
         {
             if( e.Error != null )
             {
-                statusWriter( "Error while operating on the save: " + e.Error.ToString() );
+                statusWriter( "操作存档时出错：" + e.Error.ToString() );
             }
             // We don't care to use the worker reference to report progress or make the task cancellable.
             else
@@ -396,7 +396,7 @@ namespace TABSAT
         {
             if( e.Error != null )
             {
-                statusWriter( "Error while extracting or modifying the save: " + e.Error.ToString() );
+                statusWriter( "解包或修改存档时出错：" + e.Error.ToString() );
             }
             // We don't care to use the worker reference to report progress or make the task cancellable.
             else
@@ -416,12 +416,12 @@ namespace TABSAT
             string saveFile = modifyManager.extractSave( useTempDir );
             if( saveFile == null )
             {
-                statusWriter( "Unable to extract save file." );
+                statusWriter( "无法解包存档文件。" );
                 return false;
             }
             else
             {
-                statusWriter( "Extracted save file:\t\t" + saveFile );
+                statusWriter( "已解包存档：\t\t" + saveFile );
                 return true;
             }
         }
@@ -430,19 +430,19 @@ namespace TABSAT
         {
             if( !anyMods )
             {
-                statusWriter( "No modifications chosen." );
+                statusWriter( "未选择任何修改项。" );
                 return true;
             }
 
             SaveEditor dataEditor = modifyManager.getSaveEditor();
             if( dataEditor == null )
             {
-                statusWriter( "Unable to read extracted save file." );
+                statusWriter( "无法读取已解包的存档。" );
                 return false;
             }
             if( choices != null && !ModifyChoices.modifySave( choices, dataEditor, statusWriter ) )
             {
-                statusWriter( "Unable to modify extracted save file." );
+                statusWriter( "无法修改已解包的存档。" );
                 return false;
             }
             return true;
@@ -455,17 +455,17 @@ namespace TABSAT
                 string backupFile = modifyManager.backupSave();
                 if( backupFile == null )
                 {
-                    statusWriter( "Unable to backup save file." );
+                    statusWriter( "无法备份存档文件。" );
                     return false; // To not overwrite an existing copy of the save with the repacked files
                 }
                 else
                 {
-                    statusWriter( "Save File backed up to:\t" + backupFile );
+                    statusWriter( "存档已备份至：\t" + backupFile );
                 }
             }
 
             string newSaveFile = modifyManager.repackDirAsSave();   // Assumed to always work...
-            statusWriter( "New Save File created:\t" + newSaveFile );
+            statusWriter( "已创建新存档：\t" + newSaveFile );
             return newSaveFile != null;
         }
 

@@ -1,5 +1,8 @@
 # TABSAT - They Are Billions Save Automation Tool
 
+> 本仓库是 [DaneelTrevize/TABSAT](https://github.com/DaneelTrevize/TABSAT) 的**简体中文汉化版**：界面文字、选项与日志提示均已翻译为简体中文，功能与原版一致。
+> 直接运行 `TABSAT/TABSAT/bin/x64/Release/TABSAT.exe` 即可使用（首次使用请先阅读「使用 TABSAT 前」页签）。
+
 This tool is intended to help players backup, restore, and modify their game save files.
 
 Common use-cases would be:  

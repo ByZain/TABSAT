@@ -170,13 +170,13 @@ namespace TABSAT
                         areaText = "";
                         break;
                     case AreaChoices.Sections:
-                        areaText = " within sections" + formatSections( sections );
+                        areaText = "（范围：分区" + formatSections( sections ) + "）";
                         break;
                     case AreaChoices.WithinRadius:
-                        areaText = " within cell range " + radius;
+                        areaText = "（范围：半径 " + radius + " 格内）";
                         break;
                     case AreaChoices.BeyondRadius:
-                        areaText = " beyond cell range " + radius;
+                        areaText = "（范围：半径 " + radius + " 格外）";
                         break;
                     default:
                         throw new NotImplementedException( "Unimplemented choice: " + area );
@@ -188,7 +188,7 @@ namespace TABSAT
             {
                 if( scale != 100U || scaleOverride )
                 {
-                    log( "Scaling " + name + ( scale == 100 ? " per type{0}" : " " + scale + "%{0}." ), area, sections, radius );
+                    log( "缩放 " + name + ( scale == 100 ? "（按类型）{0}" : " " + scale + "%{0}。" ), area, sections, radius );
                 }
             }
 
@@ -202,17 +202,17 @@ namespace TABSAT
                     // Log Idle/Active/Both using choices.ScaleIdle, choices.ScaleActive..?
                     if( popScale != 100U )
                     {
-                        logScale( "Zombie population", choices.PopulationArea, choices.PopulationSections, choices.PopulationRadius, popScale );
+                        logScale( "僵尸数量", choices.PopulationArea, choices.PopulationSections, choices.PopulationRadius, popScale );
                         dataEditor.scalePopulation( popScale, choices.ScaleIdle, choices.ScaleActive, popArea );
                     }
                     else if( choices.ScalableZombieGroupFactors.Any() )
                     {
-                        logScale( "Zombie population", choices.PopulationArea, choices.PopulationSections, choices.PopulationRadius, popScale, true );
+                        logScale( "僵尸数量", choices.PopulationArea, choices.PopulationSections, choices.PopulationRadius, popScale, true );
                         dataEditor.scalePopulation( choices.ScalableZombieGroupFactors, choices.ScaleIdle, choices.ScaleActive, popArea );
                     }
-                    logScale( "Giant population", choices.PopulationArea, choices.PopulationSections, choices.PopulationRadius, choices.GiantScale );
+                    logScale( "巨人数量", choices.PopulationArea, choices.PopulationSections, choices.PopulationRadius, choices.GiantScale );
                     dataEditor.scaleEntities( (UInt64) LevelEntities.HugeTypes.Giant, choices.GiantScale, popArea, true );
-                    logScale( "Mutant population", choices.PopulationArea, choices.PopulationSections, choices.PopulationRadius, choices.MutantScale );
+                    logScale( "变异者数量", choices.PopulationArea, choices.PopulationSections, choices.PopulationRadius, choices.MutantScale );
                     dataEditor.scaleEntities( (UInt64) LevelEntities.HugeTypes.Mutant, choices.MutantScale, popArea, true );
                 }
 
@@ -226,11 +226,11 @@ namespace TABSAT
                 SaveReader.ItemInArea vodArea = dataEditor.getItemInArea( choices.VODArea, choices.VODSections, choices.VODRadius );
                 if( vodArea != null )
                 {
-                    logScale( "Dwellings count", choices.VODArea, choices.VODSections, choices.VODRadius, choices.VODSmallScale );
+                    logScale( "住宅数量", choices.VODArea, choices.VODSections, choices.VODRadius, choices.VODSmallScale );
                     dataEditor.scaleEntities( (UInt64) LevelEntities.VODTypes.DoomBuildingSmall, choices.VODSmallScale, vodArea );
-                    logScale( "Taverns count", choices.VODArea, choices.VODSections, choices.VODRadius, choices.VODMediumScale );
+                    logScale( "酒馆数量", choices.VODArea, choices.VODSections, choices.VODRadius, choices.VODMediumScale );
                     dataEditor.scaleEntities( (UInt64) LevelEntities.VODTypes.DoomBuildingMedium, choices.VODMediumScale, vodArea );
-                    logScale( "City Halls count", choices.VODArea, choices.VODSections, choices.VODRadius, choices.VODLargeScale );
+                    logScale( "市政厅数量", choices.VODArea, choices.VODSections, choices.VODRadius, choices.VODLargeScale );
                     dataEditor.scaleEntities( (UInt64) LevelEntities.VODTypes.DoomBuildingLarge, choices.VODLargeScale, vodArea );
                 }
 
@@ -247,7 +247,7 @@ namespace TABSAT
 
                 if( choices.GiftCount != 0 )
                 {
-                    statusWriter( "Gifting " + choices.GiftCount + "x " + LevelEntities.giftableTypeNames[choices.Gift] + "." );
+                    statusWriter( "赠送 " + choices.GiftCount + " 个" + LevelEntities.giftableTypeNames[choices.Gift] + "。" );
                     dataEditor.giftEntities( choices.Gift, choices.GiftCount );
                 }
 
@@ -258,27 +258,27 @@ namespace TABSAT
                     switch( choices.Mutants )
                     {
                         case MutantChoices.ReplaceWithGiants:
-                            log( "Replacing all Mutants{0} with Giants.", choices.MutantsArea, choices.MutantsSections, choices.MutantsRadius );
+                            log( "将全部变异者替换为巨人{0}。", choices.MutantsArea, choices.MutantsSections, choices.MutantsRadius );
                             dataEditor.replaceHugeZombies( true, mutantsInArea );
                             break;
                         case MutantChoices.ReplaceWithMutants:
-                            log( "Replacing all Giants{0} with Mutants.", choices.MutantsArea, choices.MutantsSections, choices.MutantsRadius );
+                            log( "将全部巨人替换为变异者{0}。", choices.MutantsArea, choices.MutantsSections, choices.MutantsRadius );
                             dataEditor.replaceHugeZombies( false, mutantsInArea );
                             break;
                         case MutantChoices.MoveToGiants:
-                            log( "Relocating Mutants{0} to farthest Giant on the map.", choices.MutantsArea, choices.MutantsSections, choices.MutantsRadius );
+                            log( "将变异者移至全图最远的巨人处{0}。", choices.MutantsArea, choices.MutantsSections, choices.MutantsRadius );
                             dataEditor.relocateMutants( true, false, mutantsInArea );
                             break;
                         case MutantChoices.MoveToMutants:
-                            log( "Relocating Mutants{0} to farthest Mutant on the map.", choices.MutantsArea, choices.MutantsSections, choices.MutantsRadius );
+                            log( "将变异者移至全图最远的变异者处{0}。", choices.MutantsArea, choices.MutantsSections, choices.MutantsRadius );
                             dataEditor.relocateMutants( false, false, mutantsInArea );
                             break;
                         case MutantChoices.MoveToGiantsPerQuadrant:
-                            log( "Relocating Mutants{0} to farthest Giant per Compass quadrant if possible.", choices.MutantsArea, choices.MutantsSections, choices.MutantsRadius );
+                            log( "尽可能按方位象限将变异者移至最远的巨人处{0}。", choices.MutantsArea, choices.MutantsSections, choices.MutantsRadius );
                             dataEditor.relocateMutants( true, true, mutantsInArea );
                             break;
                         case MutantChoices.MoveToMutantsPerQuadrant:
-                            log( "Relocating Mutants{0} to farthest Mutant per Compass quadrant.", choices.MutantsArea, choices.MutantsSections, choices.MutantsRadius );
+                            log( "按方位象限将变异者移至最远的变异者处{0}。", choices.MutantsArea, choices.MutantsSections, choices.MutantsRadius );
                             dataEditor.relocateMutants( false, true, mutantsInArea );
                             break;
                         default:
@@ -289,12 +289,12 @@ namespace TABSAT
                 // Fill Resource Storage
                 if( choices.FillGold || choices.FillWood || choices.FillStone || choices.FillIron || choices.FillOil )
                 {
-                    statusWriter( "Filling storage for specified resources:"
-                        + ( choices.FillGold ? " Gold;" : "" )
-                        + ( choices.FillWood ? " Wood;" : "" )
-                        + ( choices.FillStone ? " Stone;" : "" )
-                        + ( choices.FillIron ? " Iron;" : "" )
-                        + ( choices.FillOil ? " Oil;" : "" ) );
+                    statusWriter( "填充指定资源的仓库："
+                        + ( choices.FillGold ? " 金币；" : "" )
+                        + ( choices.FillWood ? " 木材；" : "" )
+                        + ( choices.FillStone ? " 石料；" : "" )
+                        + ( choices.FillIron ? " 铁；" : "" )
+                        + ( choices.FillOil ? " 石油；" : "" ) );
                     dataEditor.fillStorage( choices.FillGold, choices.FillWood, choices.FillStone, choices.FillIron, choices.FillOil );
                 }
 
@@ -306,25 +306,25 @@ namespace TABSAT
                     case AreaChoices.Everywhere:
                         if( choices.FogShowFullVision )
                         {
-                            statusWriter( "Revealing the map." );
+                            statusWriter( "揭示全图。" );
                             dataEditor.showFullMap();
                         }
                         else
                         {
-                            statusWriter( "Removing all the fog." );
+                            statusWriter( "移除全部迷雾。" );
                             dataEditor.removeFogSections( MapNavigation.ALL_DIRECTIONS );
                         }
                         break;
                     case AreaChoices.Sections:
-                        statusWriter( "Removing the fog within sections" + formatSections( choices.FogSections ) + '.' );
+                        statusWriter( "移除迷雾（范围：分区" + formatSections( choices.FogSections ) + "）。" );
                         dataEditor.removeFogSections( choices.FogSections );
                         break;
                     case AreaChoices.WithinRadius:
-                        statusWriter( "Removing the fog within cell range " + choices.FogRadius + '.' );
+                        statusWriter( "移除迷雾（范围：半径 " + choices.FogRadius + " 格内）。" );
                         dataEditor.removeFog( choices.FogRadius, true );
                         break;
                     case AreaChoices.BeyondRadius:
-                        statusWriter( "Removing the fog beyond cell range " + choices.FogRadius + '.' );
+                        statusWriter( "移除迷雾（范围：半径 " + choices.FogRadius + " 格外）。" );
                         dataEditor.removeFog( choices.FogRadius );
                         break;
                     default:
@@ -334,34 +334,34 @@ namespace TABSAT
                 // Swarms
                 if( choices.FasterSwarms )
                 {
-                    statusWriter( "Setting swarms to 50 Days Challenge timings." );
+                    statusWriter( "将僵尸潮设置为 50 天挑战的时间表。" );
                     dataEditor.fasterSwarms();
                 }
                 if( choices.ChangeEasy )
                 {
-                    statusWriter( "Setting earlier swarm directions to " + SaveReader.SwarmDirectionsNames[choices.EasySwarms] + '.' );
+                    statusWriter( "前期僵尸潮来向数量：" + SaveReader.SwarmDirectionsNames[choices.EasySwarms] + "。" );
                     dataEditor.setSwarms( true, choices.EasySwarms );
                 }
                 if( choices.ChangeHard )
                 {
-                    statusWriter( "Setting later swarm directions to " + SaveReader.SwarmDirectionsNames[choices.HardSwarms] + '.' );
+                    statusWriter( "后期僵尸潮来向数量：" + SaveReader.SwarmDirectionsNames[choices.HardSwarms] + "。" );
                     dataEditor.setSwarms( false, choices.HardSwarms );
                 }
 
                 // General Rules
                 if( choices.ChangeTheme )
                 {
-                    statusWriter( "Changing Theme to " + SaveReader.themeTypeNames[choices.Theme] + '.' );
+                    statusWriter( "更改地图主题为：" + SaveReader.themeTypeNames[choices.Theme] + "。" );
                     dataEditor.changeTheme( choices.Theme );
                 }
                 if( choices.DisableMayors )
                 {
-                    statusWriter( "Disabling Mayors." );
+                    statusWriter( "禁用市长。" );
                     dataEditor.disableMayors();
                 }
                 if( choices.RemoveReclaimables )
                 {
-                    statusWriter( "Removing neutral buildings and loot piles." );
+                    statusWriter( "移除中立建筑与可拾取物。" );
                     dataEditor.removeReclaimables();
                 }
 
@@ -369,8 +369,8 @@ namespace TABSAT
             }
             catch( Exception e )
             {
-                Console.Error.WriteLine( "Problem modifying save file: " + e.Message + Environment.NewLine + e.StackTrace );
-                statusWriter( "Problem modifying save file: " + e.Message );
+                Console.Error.WriteLine( "修改存档时出现问题：" + e.Message + Environment.NewLine + e.StackTrace );
+                statusWriter( "修改存档时出现问题：" + e.Message );
                 return false;
             }
             return true;

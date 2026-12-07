@@ -83,7 +83,7 @@
             this.restoreButton.Name = "restoreButton";
             this.restoreButton.Size = new System.Drawing.Size(90, 30);
             this.restoreButton.TabIndex = 2;
-            this.restoreButton.Text = "Restore";
+            this.restoreButton.Text = "还原";
             this.restoreButton.UseVisualStyleBackColor = true;
             this.restoreButton.Click += new System.EventHandler(this.restoreButton_Click);
             // 
@@ -95,7 +95,7 @@
             this.backupButton.Name = "backupButton";
             this.backupButton.Size = new System.Drawing.Size(90, 30);
             this.backupButton.TabIndex = 1;
-            this.backupButton.Text = "Backup";
+            this.backupButton.Text = "备份";
             this.backupButton.UseVisualStyleBackColor = true;
             this.backupButton.Click += new System.EventHandler(this.backupButton_Click);
             // 
@@ -109,7 +109,7 @@
             this.savesGroupBox.Size = new System.Drawing.Size(157, 282);
             this.savesGroupBox.TabIndex = 2;
             this.savesGroupBox.TabStop = false;
-            this.savesGroupBox.Text = "Active Save Files";
+            this.savesGroupBox.Text = "活动存档";
             // 
             // savesCheckedListBox
             // 
@@ -134,7 +134,7 @@
             this.backupsGroupBox.Size = new System.Drawing.Size(157, 282);
             this.backupsGroupBox.TabIndex = 3;
             this.backupsGroupBox.TabStop = false;
-            this.backupsGroupBox.Text = "Backup Save Files";
+            this.backupsGroupBox.Text = "备份存档";
             // 
             // backupsTreeView
             // 
@@ -156,9 +156,7 @@
             this.backupsHintLabel.Padding = new System.Windows.Forms.Padding(10, 4, 4, 4);
             this.backupsHintLabel.Size = new System.Drawing.Size(182, 101);
             this.backupsHintLabel.TabIndex = 0;
-            this.backupsHintLabel.Text = "Click an Active Save File to:\r\n  find an existing Backup;\r\n  enable creating a ne" +
-    "w Backup.\r\n\r\nClick a Backup Save File to:\r\n  find any related Active Save;\r\n  en" +
-    "able restoring the Backup.";
+            this.backupsHintLabel.Text = "单击活动存档可以：\r\n  查找已有的备份；\r\n  新建备份。\r\n\r\n单击备份存档可以：\r\n  查找相关的活动存档；\r\n  还原该备份。";
             this.backupsHintLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // backupFolderGroupBox
@@ -172,7 +170,7 @@
             this.backupFolderGroupBox.Size = new System.Drawing.Size(514, 51);
             this.backupFolderGroupBox.TabIndex = 0;
             this.backupFolderGroupBox.TabStop = false;
-            this.backupFolderGroupBox.Text = "Folder for Backups";
+            this.backupFolderGroupBox.Text = "备份文件夹";
             // 
             // backupFolderChooseButton
             // 
@@ -181,7 +179,7 @@
             this.backupFolderChooseButton.Name = "backupFolderChooseButton";
             this.backupFolderChooseButton.Size = new System.Drawing.Size(140, 30);
             this.backupFolderChooseButton.TabIndex = 0;
-            this.backupFolderChooseButton.Text = "Choose Backup Folder...";
+            this.backupFolderChooseButton.Text = "选择备份文件夹...";
             this.backupFolderChooseButton.UseVisualStyleBackColor = true;
             this.backupFolderChooseButton.Click += new System.EventHandler(this.backupFolderChooseButton_Click);
             // 
@@ -213,7 +211,7 @@
             this.keyGroupBox.Size = new System.Drawing.Size(182, 42);
             this.keyGroupBox.TabIndex = 6;
             this.keyGroupBox.TabStop = false;
-            this.keyGroupBox.Text = "Active Save File has a Backup?";
+            this.keyGroupBox.Text = "活动存档是否已有备份？";
             // 
             // keyCheckBox2
             // 
@@ -227,7 +225,7 @@
             this.keyCheckBox2.Size = new System.Drawing.Size(44, 17);
             this.keyCheckBox2.TabIndex = 1;
             this.keyCheckBox2.TabStop = false;
-            this.keyCheckBox2.Text = "Yes";
+            this.keyCheckBox2.Text = "是";
             this.keyCheckBox2.UseVisualStyleBackColor = true;
             // 
             // keyCheckBox3
@@ -240,7 +238,7 @@
             this.keyCheckBox3.Size = new System.Drawing.Size(40, 17);
             this.keyCheckBox3.TabIndex = 2;
             this.keyCheckBox3.TabStop = false;
-            this.keyCheckBox3.Text = "No";
+            this.keyCheckBox3.Text = "否";
             this.keyCheckBox3.UseVisualStyleBackColor = true;
             // 
             // keyCheckBox1
@@ -256,7 +254,7 @@
             this.keyCheckBox1.Size = new System.Drawing.Size(72, 17);
             this.keyCheckBox1.TabIndex = 0;
             this.keyCheckBox1.TabStop = false;
-            this.keyCheckBox1.Text = "Unknown";
+            this.keyCheckBox1.Text = "未知";
             this.keyCheckBox1.UseVisualStyleBackColor = true;
             // 
             // progressGroupBox
@@ -268,7 +266,7 @@
             this.progressGroupBox.Size = new System.Drawing.Size(182, 48);
             this.progressGroupBox.TabIndex = 5;
             this.progressGroupBox.TabStop = false;
-            this.progressGroupBox.Text = "Progress";
+            this.progressGroupBox.Text = "进度";
             // 
             // backupsFolderBrowserDialog
             // 
@@ -282,7 +280,7 @@
             this.autoBackupCheckBox.Name = "autoBackupCheckBox";
             this.autoBackupCheckBox.Size = new System.Drawing.Size(168, 17);
             this.autoBackupCheckBox.TabIndex = 0;
-            this.autoBackupCheckBox.Text = "When new Saves are created";
+            this.autoBackupCheckBox.Text = "创建新存档时";
             this.autoBackupCheckBox.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.autoBackupCheckBox.UseVisualStyleBackColor = true;
             this.autoBackupCheckBox.CheckedChanged += new System.EventHandler(this.autoBackupCheckBox_CheckedChanged);
@@ -296,7 +294,7 @@
             this.autoBackupGroupBox.Size = new System.Drawing.Size(182, 42);
             this.autoBackupGroupBox.TabIndex = 0;
             this.autoBackupGroupBox.TabStop = false;
-            this.autoBackupGroupBox.Text = "Automatically Backup Save Files";
+            this.autoBackupGroupBox.Text = "自动备份存档";
             // 
             // listingsTableLayoutPanel
             // 

@@ -27,7 +27,7 @@ namespace TABSAT
             var editsDirectory = mapFolderBrowserDialog.SelectedPath;
             if( !Directory.Exists( editsDirectory ) )
             {
-                statusWriter( "The provided edits directory does not exist." );
+                statusWriter( "指定的已解包目录不存在。" );
             }
             else
             {
@@ -83,13 +83,13 @@ namespace TABSAT
             catch( Exception e )
             {
                 Console.Error.WriteLine( "Problem opening extracted save file: " + e.Message + Environment.NewLine + e.StackTrace );
-                statusWriter( "Unable to read extracted save file." );
+                statusWriter( "无法读取已解包的存档。" );
                 return;
             }
             var mapViewer = new MapViewerControl( mapData, showSpoilers );
             Form f = new Form
             {
-                Text = mapData.Name() + " - MapViewer",
+                Text = mapData.Name() + " - 地图查看器",
                 Width = mapViewer.Width + 20,
                 Height = mapViewer.Height + 40
             };
