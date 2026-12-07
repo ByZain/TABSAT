@@ -42,12 +42,49 @@ namespace TABSAT
 
         internal static readonly string DEFAULT_BACKUP_DIRECTORY = Environment.GetFolderPath( Environment.SpecialFolder.MyDocuments ) + @"\TABSAT\saves";
 
+        /// <summary>Beijing time is a fixed UTC+8 offset, no DST.</summary>
+        internal static readonly TimeSpan BEIJING_OFFSET = TimeSpan.FromHours( 8 );
+
+        public class ActiveSaveEntry
+        {
+            internal readonly string name;
+            internal readonly DateTime lastWriteUtc;
+
+            internal ActiveSaveEntry( string n, DateTime u )
+            {
+                name = n;
+                lastWriteUtc = u;
+            }
+
+            public string Name
+            {
+                get { return name; }
+            }
+
+            public override string ToString()
+            {
+                return name + "    " + formatBeijing( lastWriteUtc );
+            }
+        }
+
+        /// <summary>Save timestamps in Beijing time, to the minute (enough to tell saves apart).</summary>
+        internal static string formatBeijing( DateTime utc )
+        {
+            return utc.Add( BEIJING_OFFSET ).ToString( "yyyy-MM-dd HH:mm" );
+        }
+
+        /// <summary>Backup version timestamps in Beijing time, to the second (versions can be close together).</summary>
+        internal static string formatBeijingLong( DateTime utc )
+        {
+            return utc.Add( BEIJING_OFFSET ).ToString( "yyyy-MM-dd HH:mm:ss" );
+        }
+
         public class ActiveSavesChangedEventArgs : EventArgs
         {
-            public ICollection<KeyValuePair<string,CheckState>> ActiveSaves { get; }
+            public ICollection<KeyValuePair<ActiveSaveEntry,CheckState>> ActiveSaves { get; }
             public ActiveSavesChangedEventArgs ()
             {
-                ActiveSaves = new LinkedList<KeyValuePair<string, CheckState>>();
+                ActiveSaves = new LinkedList<KeyValuePair<ActiveSaveEntry, CheckState>>();
             }
         }
 
@@ -300,7 +337,7 @@ namespace TABSAT
             IOrderedEnumerable<SaveFile> currentSaves = activeSaves.Values.OrderByDescending( s => s.lastWriteUtc );
             foreach( var save in currentSaves )
             {
-                e.ActiveSaves.Add( new KeyValuePair<string,CheckState>( save.ToString(), isBackedUp( save ) ) );
+                e.ActiveSaves.Add( new KeyValuePair<ActiveSaveEntry,CheckState>( new ActiveSaveEntry( save.baseName, save.lastWriteUtc ), isBackedUp( save ) ) );
             }
             ActiveSavesChanged?.Invoke( this, e );
         }
@@ -326,7 +363,7 @@ namespace TABSAT
                 backupsTree.TryGetValue( baseName, out SortedSet<string> timeDirs );  // Not checking concurrency issues, but then again the nested SortedSets aren't thread-safe anyway...
                 foreach( string time in timeDirs.Reverse() )
                 {
-                    baseNode.Nodes.Add( time );
+                    baseNode.Nodes.Add( new TreeNode( formatBackupTime( time ) ) { Name = time } );
                 }
                 baseNode.Expand();
             }
@@ -685,7 +722,7 @@ namespace TABSAT
             DateTime utc;
             if( DateTime.TryParseExact( timeDir, LAST_WRITE_UTC_FORMAT, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out utc ) )
             {
-                return utc.ToLocalTime().ToString( "yyyy-MM-dd HH:mm:ss" );
+                return formatBeijingLong( utc );
             }
             return timeDir;
         }

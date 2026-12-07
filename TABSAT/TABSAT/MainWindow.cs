@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
@@ -6,7 +6,10 @@ namespace TABSAT
 {
     public partial class MainWindow : Form
     {
-        private const string NOW_UTC_FORMAT = "yyyy/MM/dd HH:mm:ss.fff";
+        private const string NOW_FORMAT = "yyyy/MM/dd HH:mm:ss.fff";
+
+        /// <summary>Beijing time is a fixed UTC+8 offset, no DST.</summary>
+        private static readonly TimeSpan BEIJING_OFFSET = TimeSpan.FromHours( 8 );
 
         private ModifyManagerControls modifySaveC;
         private AutoBackupControls autoBackupC;
@@ -77,7 +80,7 @@ namespace TABSAT
             }
             else
             {
-                statusTextBox.AppendText( Environment.NewLine + DateTime.UtcNow.ToString( NOW_UTC_FORMAT ) + " - " + status );
+                statusTextBox.AppendText( Environment.NewLine + DateTime.UtcNow.Add( BEIJING_OFFSET ).ToString( NOW_FORMAT ) + " - " + status );
             }
         }
 

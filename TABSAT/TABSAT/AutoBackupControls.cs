@@ -72,6 +72,16 @@ namespace TABSAT
             }
         }
 
+        private static string activeSaveName( object item )
+        {
+            if( item == null )
+            {
+                return null;
+            }
+            BackupsManager.ActiveSaveEntry entry = item as BackupsManager.ActiveSaveEntry;
+            return entry != null ? entry.Name : item.ToString();
+        }
+
         private void savesCheckedListBox_SelectedIndexChanged( object sender, EventArgs e )
         {
             int i = savesCheckedListBox.SelectedIndex;
@@ -84,7 +94,7 @@ namespace TABSAT
                 }
                 else if( savesCheckedListBox.GetItemCheckState( i ) == CheckState.Checked )
                 {
-                    TreeNode[] backupNodes = backupsTreeView.Nodes.Find( savesCheckedListBox.SelectedItem.ToString(), false );
+                    TreeNode[] backupNodes = backupsTreeView.Nodes.Find( activeSaveName( savesCheckedListBox.SelectedItem ), false );
                     if( backupNodes.Length > 0 )
                     {
                         TreeNode backupNode = backupNodes[0];
@@ -104,7 +114,7 @@ namespace TABSAT
                 return;
             }
             //statusWriter( "SelectedIndex: " + i );
-            string baseName = savesCheckedListBox.SelectedItem.ToString();
+            string baseName = activeSaveName( savesCheckedListBox.SelectedItem );
             CheckState c = backupsManager.backupActiveSave( baseName );
 
             //backupsManager.tryDisplayBackupNode( baseName );    // Seems to cause unpredictable TreeNode selection, which drives possible CheckedListBox paired selection/scrolling
@@ -136,10 +146,10 @@ namespace TABSAT
             switch( backupNode.Level )
             {
                 case 0:
-                    baseName = backupNode.Text;
+                    baseName = backupNode.Name;
                     break;
                 case 1:
-                    baseName = backupNode.Parent.Text;
+                    baseName = backupNode.Parent.Name;
                     break;
                 default:
                     baseName = null;
@@ -150,7 +160,7 @@ namespace TABSAT
                 for( int i = 0; i < savesCheckedListBox.Items.Count; i++ )
                 {
                     var item = savesCheckedListBox.Items[i];
-                    if( item.ToString() == baseName )
+                    if( activeSaveName( item ) == baseName )
                     {
                         savesCheckedListBox.TopIndex = i;
                         break;
@@ -171,7 +181,7 @@ namespace TABSAT
 
             TreeNode backupNode = backupsTreeView.SelectedNode;
 
-            if( backupsManager.restoreBackup( backupNode.Parent.Text, backupNode.Text ) )
+            if( backupsManager.restoreBackup( backupNode.Parent.Name, backupNode.Name ) )
             {
                 statusWriter( "已成功还原，来自：\t\\" + backupNode.FullPath + "\\" );
             }
@@ -185,7 +195,7 @@ namespace TABSAT
 
         private void quickRestoreButton_Click( object sender, EventArgs e )
         {
-            string baseName = savesCheckedListBox.SelectedItem == null ? backupsManager.latestActiveSaveName() : savesCheckedListBox.SelectedItem.ToString();
+            string baseName = activeSaveName( savesCheckedListBox.SelectedItem ) ?? backupsManager.latestActiveSaveName();
             if( baseName == null )
             {
                 MessageBox.Show( "没有找到活动存档。\r\n请确认游戏存档目录存在。", "快速回档", MessageBoxButtons.OK, MessageBoxIcon.Information );
@@ -264,7 +274,7 @@ namespace TABSAT
                 }
                 savesCheckedListBox.ResumeLayout();
 
-                savesGroupBox.Text = "活动存档：" + savesCheckedListBox.Items.Count;
+                savesGroupBox.Text = "活动存档：" + savesCheckedListBox.Items.Count + "（北京时间）";
                 savesCheckedListBox.Enabled = true;
             }
         }
@@ -284,7 +294,7 @@ namespace TABSAT
                 backupsTreeView.Nodes.AddRange( e.Backups );
                 backupsTreeView.EndUpdate();
 
-                backupsGroupBox.Text = "备份存档：" + e.Count;
+                backupsGroupBox.Text = "备份存档：" + e.Count + "（北京时间）";
                 backupsTreeView.Enabled = true;
             }
         }
