@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using System.Windows.Forms;
 using static TABSAT.MainWindow;
@@ -46,7 +46,8 @@ namespace TABSAT
         private void autoBackupCheckBox_CheckedChanged( object sender, EventArgs e )
         {
             backupsManager.setAutoBackup( autoBackupCheckBox.Checked );
-            // Could toggle the button text too, if we have some feedback as to the state of autobackup..?
+            Settings.AutoBackup = autoBackupCheckBox.Checked;
+            Settings.save();
         }
 
         private void backupFolderChooseButton_Click( object sender, EventArgs e )
@@ -56,6 +57,9 @@ namespace TABSAT
                 disableControls();
 
                 changeBackupsDirectory( backupsFolderBrowserDialog.SelectedPath );
+
+                Settings.BackupsDirectory = backupsFolderBrowserDialog.SelectedPath;
+                Settings.save();
             }
         }
 
@@ -179,14 +183,67 @@ namespace TABSAT
             enableControls();
         }
 
+        private void quickRestoreButton_Click( object sender, EventArgs e )
+        {
+            string baseName = savesCheckedListBox.SelectedItem == null ? backupsManager.latestActiveSaveName() : savesCheckedListBox.SelectedItem.ToString();
+            if( baseName == null )
+            {
+                MessageBox.Show( "没有找到活动存档。\r\n请确认游戏存档目录存在。", "快速回档", MessageBoxButtons.OK, MessageBoxIcon.Information );
+                return;
+            }
+
+            string previousDir = backupsManager.previousBackupDir( baseName );
+            if( previousDir == null )
+            {
+                MessageBox.Show( "存档「" + baseName + "」没有可用的历史版本。\r\n\r\n需要保持 TABSAT 运行并勾选「自动备份存档」，游戏里每次存档都会生成一个历史版本。",
+                    "快速回档", MessageBoxButtons.OK, MessageBoxIcon.Information );
+                return;
+            }
+
+            string previousTime = BackupsManager.formatBackupTime( previousDir );
+            DialogResult answer = MessageBox.Show( "将把存档「" + baseName + "」回档到 " + previousTime + " 的版本。\r\n回档前会先备份当前状态，之后可以再切回来。\r\n\r\n回档后请重启游戏，再载入这个存档。\r\n\r\n继续吗？",
+                "快速回档", MessageBoxButtons.OKCancel, MessageBoxIcon.Question );
+            if( answer != DialogResult.OK )
+            {
+                return;
+            }
+
+            disableControls();
+
+            // Keep the current state as another version so the rollback itself is reversible
+            try
+            {
+                backupsManager.backupActiveSave( baseName );
+            }
+            catch( Exception ex )
+            {
+                statusWriter( "回档前备份当前状态失败：" + ex.Message );
+            }
+
+            if( backupsManager.restoreBackup( baseName, previousDir ) )
+            {
+                statusWriter( "已快速回档：\t" + baseName + " -> " + previousTime );
+                MessageBox.Show( "已回档到 " + previousTime + " 的版本。\r\n\r\n请重启游戏后再载入该存档。", "快速回档", MessageBoxButtons.OK, MessageBoxIcon.Information );
+            }
+            else
+            {
+                MessageBox.Show( "回档失败，详见下方日志。", "快速回档", MessageBoxButtons.OK, MessageBoxIcon.Warning );
+            }
+
+            enableControls();
+        }
+
         private void AutoBackupControls_Load( object sender, EventArgs e )
         {
             backupsManager.ActiveSavesChanged += refreshActiveSaves;
             backupsManager.BackupSavesChanged += refreshBackupSaves;
 
             backupsManager.loadActiveSaves();
-            
-            changeBackupsDirectory( BackupsManager.DEFAULT_BACKUP_DIRECTORY );
+
+            // Restore the persisted preference so the user does not have to tick auto backup again every session
+            autoBackupCheckBox.Checked = Settings.AutoBackup;
+
+            changeBackupsDirectory( Settings.BackupsDirectory ?? BackupsManager.DEFAULT_BACKUP_DIRECTORY );
         }
 
         public void refreshActiveSaves( object sender, BackupsManager.ActiveSavesChangedEventArgs e )
@@ -310,6 +367,16 @@ namespace TABSAT
             enableControls();
 
             backupsManager.startWatcher();
+
+            if( autoBackupCheckBox.Checked )
+            {
+                // Give every save that changed while TABSAT was not running an immediate restore point
+                int snapshots = backupsManager.backupUnbackedSaves();
+                if( snapshots > 0 )
+                {
+                    statusWriter( "已为 " + snapshots + " 个存档生成回档点。" );
+                }
+            }
         }
     }
 }

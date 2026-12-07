@@ -1,7 +1,8 @@
-﻿using System;
+using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
@@ -671,6 +672,78 @@ namespace TABSAT
             }
 
             return true;
+        }
+
+
+        internal string latestActiveSaveName()
+        {
+            return activeSaves.Values.OrderByDescending( s => s.lastWriteUtc ).Select( s => s.baseName ).FirstOrDefault();
+        }
+
+        internal static string formatBackupTime( string timeDir )
+        {
+            DateTime utc;
+            if( DateTime.TryParseExact( timeDir, LAST_WRITE_UTC_FORMAT, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out utc ) )
+            {
+                return utc.ToLocalTime().ToString( "yyyy-MM-dd HH:mm:ss" );
+            }
+            return timeDir;
+        }
+
+        /// <summary>
+        /// The newest backup version whose content differs from the current active save,
+        /// i.e. the state just before the latest change.
+        /// </summary>
+        internal string previousBackupDir( string baseName )
+        {
+            if( backupsDirectory == null || !activeSaves.TryGetValue( baseName, out SaveFile save ) )
+            {
+                return null;
+            }
+            if( !save.calculateChecksum( algo ) )
+            {
+                return null;
+            }
+            string activeChecksum = save.getChecksum();
+
+            DirectoryInfo nameDirectory = new DirectoryInfo( Path.Combine( backupsDirectory.FullName, baseName ) );
+            if( !nameDirectory.Exists )
+            {
+                return null;
+            }
+
+            foreach( DirectoryInfo timeDirectory in nameDirectory.GetDirectories().OrderByDescending( d => d.Name ) )
+            {
+                string backupSavePath = Path.Combine( timeDirectory.FullName, baseName + TAB.SAVE_EXTENSION );
+                if( !File.Exists( backupSavePath ) )
+                {
+                    continue;
+                }
+                SaveFile candidate = new SaveFile( new FileInfo( backupSavePath ) );
+                if( !candidate.calculateChecksum( algo ) || candidate.getChecksum() == activeChecksum )
+                {
+                    continue;
+                }
+                return timeDirectory.Name;
+            }
+            return null;
+        }
+
+        /// <summary>
+        /// Snapshot every active save that has no identical backup yet, giving an immediate restore point
+        /// for saves that changed while TABSAT was not running.
+        /// </summary>
+        internal int backupUnbackedSaves()
+        {
+            int backedUp = 0;
+            foreach( SaveFile save in activeSaves.Values )
+            {
+                if( isBackedUp( save ) == CheckState.Unchecked && tryBackup( save ) )
+                {
+                    backedUp++;
+                }
+            }
+            return backedUp;
         }
 
     }

@@ -1,4 +1,4 @@
-﻿namespace TABSAT
+namespace TABSAT
 {
     partial class AutoBackupControls
     {
@@ -54,6 +54,7 @@
             this.autoBackupGroupBox = new System.Windows.Forms.GroupBox();
             this.listingsTableLayoutPanel = new System.Windows.Forms.TableLayoutPanel();
             this.centralPanel = new System.Windows.Forms.Panel();
+            this.quickRestoreButton = new System.Windows.Forms.Button();
             this.savesGroupBox.SuspendLayout();
             this.backupsGroupBox.SuspendLayout();
             this.backupFolderGroupBox.SuspendLayout();
@@ -296,6 +297,18 @@
             this.autoBackupGroupBox.TabStop = false;
             this.autoBackupGroupBox.Text = "自动备份存档";
             // 
+            // quickRestoreButton
+            // 
+            this.quickRestoreButton.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.quickRestoreButton.Location = new System.Drawing.Point(3, 57);
+            this.quickRestoreButton.Name = "quickRestoreButton";
+            this.quickRestoreButton.Size = new System.Drawing.Size(514, 30);
+            this.quickRestoreButton.TabIndex = 8;
+            this.quickRestoreButton.Text = "快速回档：把选中的存档恢复到上一个版本";
+            this.quickRestoreButton.UseVisualStyleBackColor = true;
+            this.quickRestoreButton.Click += new System.EventHandler(this.quickRestoreButton_Click);
+            // 
             // listingsTableLayoutPanel
             // 
             this.listingsTableLayoutPanel.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
@@ -308,11 +321,11 @@
             this.listingsTableLayoutPanel.Controls.Add(this.centralPanel, 1, 0);
             this.listingsTableLayoutPanel.Controls.Add(this.savesGroupBox, 0, 0);
             this.listingsTableLayoutPanel.Controls.Add(this.backupsGroupBox, 2, 0);
-            this.listingsTableLayoutPanel.Location = new System.Drawing.Point(3, 60);
+            this.listingsTableLayoutPanel.Location = new System.Drawing.Point(3, 94);
             this.listingsTableLayoutPanel.Name = "listingsTableLayoutPanel";
             this.listingsTableLayoutPanel.RowCount = 1;
             this.listingsTableLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.listingsTableLayoutPanel.Size = new System.Drawing.Size(514, 282);
+            this.listingsTableLayoutPanel.Size = new System.Drawing.Size(514, 248);
             this.listingsTableLayoutPanel.TabIndex = 7;
             // 
             // centralPanel
@@ -334,6 +347,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this.quickRestoreButton);
             this.Controls.Add(this.listingsTableLayoutPanel);
             this.Controls.Add(this.backupFolderGroupBox);
             this.Margin = new System.Windows.Forms.Padding(0);
@@ -379,5 +393,6 @@
         private System.Windows.Forms.GroupBox autoBackupGroupBox;
         private System.Windows.Forms.TableLayoutPanel listingsTableLayoutPanel;
         private System.Windows.Forms.Panel centralPanel;
+        private System.Windows.Forms.Button quickRestoreButton;
     }
 }
