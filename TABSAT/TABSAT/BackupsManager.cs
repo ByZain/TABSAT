@@ -45,6 +45,20 @@ namespace TABSAT
         /// <summary>Beijing time is a fixed UTC+8 offset, no DST.</summary>
         internal static readonly TimeSpan BEIJING_OFFSET = TimeSpan.FromHours( 8 );
 
+        /// <summary>The game keeps the previous version of a save as "&lt;name&gt;_Backup".</summary>
+        internal const string GAME_BACKUP_SUFFIX = "_Backup";
+
+        internal static bool isGameBackup( string baseName )
+        {
+            return baseName != null && baseName.EndsWith( GAME_BACKUP_SUFFIX, StringComparison.OrdinalIgnoreCase );
+        }
+
+        /// <summary>The playable save name behind a name, stripping the game's "_Backup" suffix when present.</summary>
+        internal static string playableName( string baseName )
+        {
+            return isGameBackup( baseName ) ? baseName.Substring( 0, baseName.Length - GAME_BACKUP_SUFFIX.Length ) : baseName;
+        }
+
         public class ActiveSaveEntry
         {
             internal readonly string name;
@@ -337,6 +351,10 @@ namespace TABSAT
             IOrderedEnumerable<SaveFile> currentSaves = activeSaves.Values.OrderByDescending( s => s.lastWriteUtc );
             foreach( var save in currentSaves )
             {
+                if( isGameBackup( save.baseName ) )
+                {
+                    continue;       // The game's own backup copy is not a playable save; it is listed under its save in the backup tree
+                }
                 e.ActiveSaves.Add( new KeyValuePair<ActiveSaveEntry,CheckState>( new ActiveSaveEntry( save.baseName, save.lastWriteUtc ), isBackedUp( save ) ) );
             }
             ActiveSavesChanged?.Invoke( this, e );
@@ -357,7 +375,8 @@ namespace TABSAT
             foreach( var pair in backupsNamesToNewest )
             {
                 string baseName = pair.Key;
-                TreeNode baseNode = new TreeNode( baseName ) { Name = baseName };
+                string nodeText = isGameBackup( baseName ) ? playableName( baseName ) + "（游戏自带备份）" : baseName;
+                TreeNode baseNode = new TreeNode( nodeText ) { Name = baseName };
                 e.Backups[i++] = baseNode;
 
                 backupsTree.TryGetValue( baseName, out SortedSet<string> timeDirs );  // Not checking concurrency issues, but then again the nested SortedSets aren't thread-safe anyway...
@@ -641,66 +660,71 @@ namespace TABSAT
 
         internal bool restoreBackup( string baseName, string timeDir )
         {
+            string backupPathWithoutExtension = Path.Combine( Path.Combine( Path.Combine( backupsDirectory.FullName, baseName ), timeDir ), baseName );
+            string backupSavePath = Path.ChangeExtension( backupPathWithoutExtension, TAB.SAVE_EXTENSION );
+            string backupCheckPath = Path.ChangeExtension( backupPathWithoutExtension, TAB.CHECK_EXTENSION );
+            return restoreFilePair( backupSavePath, backupCheckPath, playableName( baseName ) );
+        }
+
+        internal bool restorePoint( string baseName, RestorePoint point )
+        {
+            if( point.backupDir != null )
+            {
+                return restoreBackup( baseName, point.backupDir );
+            }
+
+            // The game keeps the previous version of a save as "<name>_Backup"; write it back over the playable save
+            string targetBaseName = playableName( baseName );
+            string gameBackupSavePath = Path.Combine( activeSavesDirInfo.FullName, targetBaseName + GAME_BACKUP_SUFFIX + TAB.SAVE_EXTENSION );
+            string gameBackupCheckPath = Path.Combine( activeSavesDirInfo.FullName, targetBaseName + GAME_BACKUP_SUFFIX + TAB.CHECK_EXTENSION );
+            return restoreFilePair( gameBackupSavePath, gameBackupCheckPath, targetBaseName );
+        }
+
+        /// <summary>Description of what "restore one version back" would use, without restoring anything.</summary>
+        internal string newestRestorePointDisplay( string baseName )
+        {
+            RestorePoint? point = newestRestorePoint( baseName );
+            return point.HasValue ? point.Value.display : null;
+        }
+
+        private bool restoreFilePair( string sourceSavePath, string sourceCheckPath, string targetBaseName )
+        {
             try
             {
-                string backupPathWithoutExtension = Path.Combine( Path.Combine( Path.Combine( backupsDirectory.FullName, baseName ), timeDir ), baseName );
-
-                string backupSavePath = Path.ChangeExtension( backupPathWithoutExtension, TAB.SAVE_EXTENSION );
-                if( !File.Exists( backupSavePath ) )
+                if( !File.Exists( sourceSavePath ) )
                 {
-                    //throw new ArgumentException
-                    statusWriter( "未找到备份存档文件：" + backupSavePath );
+                    statusWriter( "未找到备份存档文件：" + sourceSavePath );
+                    return false;
+                }
+                if( !File.Exists( sourceCheckPath ) )
+                {
+                    statusWriter( "未找到备份校验文件：" + sourceCheckPath );
                     return false;
                 }
 
-                string backupCheckPath = Path.ChangeExtension( backupPathWithoutExtension, TAB.CHECK_EXTENSION );
-                if( !File.Exists( backupCheckPath ) )
-                {
-                    //throw new ArgumentException
-                    statusWriter( "未找到备份校验文件：" + backupCheckPath );
-                    return false;
-                }
-
-                //statusWriter( "Would now restore Backup File: " + Path.GetFileName( backupSavePath ) );
-                string restoreSavePath = Path.Combine( activeSavesDirInfo.FullName, Path.GetFileName( backupSavePath ) );
-                //bool overwroteExisting = false;
+                string restoreSavePath = Path.Combine( activeSavesDirInfo.FullName, targetBaseName + TAB.SAVE_EXTENSION );
                 if( File.Exists( restoreSavePath ) )
                 {
                     Console.WriteLine( "正在覆盖已有的存档文件：" + restoreSavePath );
-                    //overwroteExisting = true;
                 }
-                File.Copy( backupSavePath, restoreSavePath, true );
+                File.Copy( sourceSavePath, restoreSavePath, true );
                 // Also copy over timestamps
-                copyFileTimes( restoreSavePath, new FileInfo( backupSavePath ) );
+                copyFileTimes( restoreSavePath, new FileInfo( sourceSavePath ) );
 
                 // Flag for autobackup to ignore this change we're about to make, so as to not try to back it up to the existing path
                 if( autoBackup )
                 {
-                    ignoreRestoredSave = baseName;
+                    ignoreRestoredSave = targetBaseName;
                 }
 
-                string restoreCheckPath = Path.Combine( activeSavesDirInfo.FullName, Path.GetFileName( backupCheckPath ) );
+                string restoreCheckPath = Path.Combine( activeSavesDirInfo.FullName, targetBaseName + TAB.CHECK_EXTENSION );
                 if( File.Exists( restoreCheckPath ) )
                 {
                     Console.WriteLine( "正在覆盖已有的校验文件：" + restoreCheckPath );
                 }
-                File.Copy( backupCheckPath, restoreCheckPath, true );
+                File.Copy( sourceCheckPath, restoreCheckPath, true );
                 // Also copy over timestamps
-                copyFileTimes( restoreCheckPath, new FileInfo( backupSavePath ) );
-                /*
-                // Updating activeSaves. Or should the watcher see this?
-                if( !overwroteExisting )
-                {
-                    ActiveSaveFile newSave = new ActiveSaveFile( new FileInfo( restoreSavePath ) );
-                    newSave.calculateChecksum( algo );
-                    //activeSaves[newSave.baseName] = newSave;
-                    if( !activeSaves.TryAdd( newSave.baseName, newSave ) )
-                    {
-                        statusWriter( "尝试为以下存档新建活动存档记录时发生冲突：" + newSave.baseName );
-                        // Already just been added? So don't try to add it now?
-                    }
-                }
-                */
+                copyFileTimes( restoreCheckPath, new FileInfo( sourceCheckPath ) );
             }
             catch( Exception e )
             {
@@ -714,56 +738,93 @@ namespace TABSAT
 
         internal string latestActiveSaveName()
         {
-            return activeSaves.Values.OrderByDescending( s => s.lastWriteUtc ).Select( s => s.baseName ).FirstOrDefault();
+            return activeSaves.Values.Where( s => !isGameBackup( s.baseName ) ).OrderByDescending( s => s.lastWriteUtc ).Select( s => s.baseName ).FirstOrDefault();
         }
 
-        internal static string formatBackupTime( string timeDir )
+        internal static DateTime parseBackupTime( string timeDir )
         {
             DateTime utc;
             if( DateTime.TryParseExact( timeDir, LAST_WRITE_UTC_FORMAT, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out utc ) )
             {
-                return formatBeijingLong( utc );
+                return utc;
             }
-            return timeDir;
+            return DateTime.MinValue;
+        }
+
+        internal static string formatBackupTime( string timeDir )
+        {
+            DateTime utc = parseBackupTime( timeDir );
+            return utc == DateTime.MinValue ? timeDir : formatBeijingLong( utc );
+        }
+
+        internal struct RestorePoint
+        {
+            internal string display;        // Beijing time (plus a note when it comes from the game's own backup)
+            internal DateTime utc;          // For ordering candidates
+            internal string backupDir;      // A TABSAT backup version directory, or null for the game's own "_Backup" pair
         }
 
         /// <summary>
-        /// The newest backup version whose content differs from the current active save,
-        /// i.e. the state just before the latest change.
+        /// The newest state of a save that differs from what is on disk now:
+        /// the newer of the newest TABSAT backup version and the game's own save "&lt;name&gt;_Backup".
         /// </summary>
-        internal string previousBackupDir( string baseName )
+        internal RestorePoint? newestRestorePoint( string baseName )
         {
-            if( backupsDirectory == null || !activeSaves.TryGetValue( baseName, out SaveFile save ) )
-            {
-                return null;
-            }
-            if( !save.calculateChecksum( algo ) )
+            string targetBaseName = playableName( baseName );
+            if( backupsDirectory == null || !activeSaves.TryGetValue( targetBaseName, out SaveFile save ) || !save.calculateChecksum( algo ) )
             {
                 return null;
             }
             string activeChecksum = save.getChecksum();
 
-            DirectoryInfo nameDirectory = new DirectoryInfo( Path.Combine( backupsDirectory.FullName, baseName ) );
-            if( !nameDirectory.Exists )
+            RestorePoint? best = null;
+
+            DirectoryInfo nameDirectory = new DirectoryInfo( Path.Combine( backupsDirectory.FullName, targetBaseName ) );
+            if( nameDirectory.Exists )
             {
-                return null;
+                foreach( DirectoryInfo timeDirectory in nameDirectory.GetDirectories().OrderByDescending( d => d.Name ) )
+                {
+                    string backupSavePath = Path.Combine( timeDirectory.FullName, targetBaseName + TAB.SAVE_EXTENSION );
+                    if( !File.Exists( backupSavePath ) )
+                    {
+                        continue;
+                    }
+                    SaveFile candidate = new SaveFile( new FileInfo( backupSavePath ) );
+                    if( !candidate.calculateChecksum( algo ) || candidate.getChecksum() == activeChecksum )
+                    {
+                        continue;       // Identical to the current state, so not a step back
+                    }
+                    best = new RestorePoint
+                    {
+                        display = formatBackupTime( timeDirectory.Name ),
+                        utc = parseBackupTime( timeDirectory.Name ),
+                        backupDir = timeDirectory.Name
+                    };
+                    break;
+                }
             }
 
-            foreach( DirectoryInfo timeDirectory in nameDirectory.GetDirectories().OrderByDescending( d => d.Name ) )
+            string gameBackupSavePath = Path.Combine( activeSavesDirInfo.FullName, targetBaseName + GAME_BACKUP_SUFFIX + TAB.SAVE_EXTENSION );
+            if( File.Exists( gameBackupSavePath ) )
             {
-                string backupSavePath = Path.Combine( timeDirectory.FullName, baseName + TAB.SAVE_EXTENSION );
-                if( !File.Exists( backupSavePath ) )
+                FileInfo gameBackupInfo = new FileInfo( gameBackupSavePath );
+                SaveFile candidate = new SaveFile( gameBackupInfo );
+                if( candidate.calculateChecksum( algo ) && candidate.getChecksum() != activeChecksum )
                 {
-                    continue;
+                    RestorePoint point = new RestorePoint
+                    {
+                        display = formatBeijingLong( gameBackupInfo.LastWriteTimeUtc ) + "（游戏自带备份）",
+                        utc = gameBackupInfo.LastWriteTimeUtc,
+                        backupDir = null
+                    };
+                    if( !best.HasValue || point.utc > best.Value.utc )
+                    {
+                        best = point;
+                    }
                 }
-                SaveFile candidate = new SaveFile( new FileInfo( backupSavePath ) );
-                if( !candidate.calculateChecksum( algo ) || candidate.getChecksum() == activeChecksum )
-                {
-                    continue;
-                }
-                return timeDirectory.Name;
             }
-            return null;
+
+            return best;
         }
 
         /// <summary>
@@ -775,6 +836,10 @@ namespace TABSAT
             int backedUp = 0;
             foreach( SaveFile save in activeSaves.Values )
             {
+                if( isGameBackup( save.baseName ) )
+                {
+                    continue;           // The game's own backup copy is shown under its save in the backup tree instead
+                }
                 if( isBackedUp( save ) == CheckState.Unchecked && tryBackup( save ) )
                 {
                     backedUp++;

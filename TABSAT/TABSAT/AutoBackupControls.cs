@@ -180,10 +180,34 @@ namespace TABSAT
             }
 
             TreeNode backupNode = backupsTreeView.SelectedNode;
+            string baseName = backupNode.Parent.Name;
+            string targetName = BackupsManager.playableName( baseName );
 
-            if( backupsManager.restoreBackup( backupNode.Parent.Name, backupNode.Name ) )
+            if( targetName != baseName )
             {
-                statusWriter( "已成功还原，来自：\t\\" + backupNode.FullPath + "\\" );
+                // A version of the game's own "<name>_Backup" pair: restoring it overwrites the playable save
+                DialogResult confirm = MessageBox.Show( "「" + targetName + "」的这个版本来自游戏自带的备份（" + backupNode.Text + "）。\r\n还原会用它覆盖存档「" + targetName + "」，继续吗？",
+                    "还原备份", MessageBoxButtons.OKCancel, MessageBoxIcon.Question );
+                if( confirm != DialogResult.OK )
+                {
+                    enableControls();
+                    return;
+                }
+
+                // Keep the state we are about to overwrite, so this restore is reversible too
+                try
+                {
+                    backupsManager.backupActiveSave( targetName );
+                }
+                catch( Exception ex )
+                {
+                    statusWriter( "还原前备份当前状态失败：" + ex.Message );
+                }
+            }
+
+            if( backupsManager.restoreBackup( baseName, backupNode.Name ) )
+            {
+                statusWriter( "已成功还原，来自：\t\\" + backupNode.FullPath + "\\" + ( targetName != baseName ? "  →  " + targetName : "" ) );
             }
             else
             {
@@ -202,16 +226,17 @@ namespace TABSAT
                 return;
             }
 
-            string previousDir = backupsManager.previousBackupDir( baseName );
-            if( previousDir == null )
+            BackupsManager.RestorePoint? point = backupsManager.newestRestorePoint( baseName );
+            if( !point.HasValue )
             {
-                MessageBox.Show( "存档「" + baseName + "」没有可用的历史版本。\r\n\r\n需要保持 TABSAT 运行并勾选「自动备份存档」，游戏里每次存档都会生成一个历史版本。",
+                MessageBox.Show( "存档「" + baseName + "」没有可用的历史版本。\r\n\r\n游戏里每次存档时 TABSAT 会自动留一份（需要保持运行），游戏本身也保留上一版；两者都还没有时无法回档。",
                     "快速回档", MessageBoxButtons.OK, MessageBoxIcon.Information );
                 return;
             }
 
-            string previousTime = BackupsManager.formatBackupTime( previousDir );
-            DialogResult answer = MessageBox.Show( "将把存档「" + baseName + "」回档到 " + previousTime + " 的版本。\r\n回档前会先备份当前状态，之后可以再切回来。\r\n\r\n回档后请重启游戏，再载入这个存档。\r\n\r\n继续吗？",
+            string targetName = BackupsManager.playableName( baseName );
+            string pointText = point.Value.display;
+            DialogResult answer = MessageBox.Show( "将把存档「" + targetName + "」回档到 " + pointText + " 的版本。\r\n回档前会先备份当前状态，之后可以再切回来。\r\n\r\n回档后请重启游戏，再载入这个存档。\r\n\r\n继续吗？",
                 "快速回档", MessageBoxButtons.OKCancel, MessageBoxIcon.Question );
             if( answer != DialogResult.OK )
             {
@@ -223,17 +248,17 @@ namespace TABSAT
             // Keep the current state as another version so the rollback itself is reversible
             try
             {
-                backupsManager.backupActiveSave( baseName );
+                backupsManager.backupActiveSave( targetName );
             }
             catch( Exception ex )
             {
                 statusWriter( "回档前备份当前状态失败：" + ex.Message );
             }
 
-            if( backupsManager.restoreBackup( baseName, previousDir ) )
+            if( backupsManager.restorePoint( baseName, point.Value ) )
             {
-                statusWriter( "已快速回档：\t" + baseName + " -> " + previousTime );
-                MessageBox.Show( "已回档到 " + previousTime + " 的版本。\r\n\r\n请重启游戏后再载入该存档。", "快速回档", MessageBoxButtons.OK, MessageBoxIcon.Information );
+                statusWriter( "已快速回档：\t" + targetName + " -> " + pointText );
+                MessageBox.Show( "已回档到 " + pointText + " 的版本。\r\n\r\n请重启游戏后再载入该存档。", "快速回档", MessageBoxButtons.OK, MessageBoxIcon.Information );
             }
             else
             {
